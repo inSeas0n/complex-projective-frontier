@@ -1,0 +1,48 @@
+{
+  "d": 7,
+  "n": 20,
+  "in_p61": false,
+  "in_gos": true,
+  "elapsed_sec": 6.11435019999044,
+  "lbfgs_m": 5,
+  "smem_bytes": 34752,
+  "mu_lower_bound": 0.31264095,
+  "mu_wave1_cuda": 0.3133459565119944,
+  "mu_rrr_cpu": 0.3133459565119943,
+  "mu_wave2_cuda": 0.3133459565119944,
+  "mu_kkt_locked": 0.31334595651183744,
+  "mu_sq_kkt_locked": 0.09818568846231832,
+  "kkt_res": 1.1080615070429936e-11,
+  "comp_slack": 7.806726012769465e-13,
+  "kkt_locked": true,
+  "active_pair_count": 189,
+  "total_pairs": 190,
+  "tightness": {
+    "eigs": [
+      2.663223027622048,
+      2.7123851556096703,
+      2.788923756131114,
+      2.855879324321359,
+      2.9022363156959905,
+      2.9960571926058224,
+      3.081295228013996
+    ],
+    "target_eig": 2.857142857142857,
+    "rel_spread": 0.14632527013718177,
+    "is_tight": false,
+    "frame_potential": 57.27764717551828,
+    "welch_frame_potential": 57.142857142857146
+  },
+  "basin_hash": "6f1524f967567788",
+  "pslq": null,
+  "p61": null,
+  "gos": {
+    "table_mu": 0.31334596,
+    "parsed_mu": 0.3133459565119943,
+    "new_mu": 0.31334595651183744,
+    "improvement": 3.4881625365912328e-09,
+    "strict_beat_8dec": false,
+    "arb_100dps": null
+  },
+  "epistemic_tier": "Tier2_KKT_Locked"
+}

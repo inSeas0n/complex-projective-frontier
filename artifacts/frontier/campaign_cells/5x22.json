@@ -1,0 +1,46 @@
+{
+  "d": 5,
+  "n": 22,
+  "in_p61": false,
+  "in_gos": true,
+  "elapsed_sec": 1.278344799997285,
+  "lbfgs_m": 5,
+  "smem_bytes": 27552,
+  "mu_lower_bound": 0.40237391,
+  "mu_wave1_cuda": 0.4082482904638641,
+  "mu_rrr_cpu": 0.4082482904638641,
+  "mu_wave2_cuda": 0.4082482904638641,
+  "mu_kkt_locked": 0.4082482904638641,
+  "mu_sq_kkt_locked": 0.16666666666666757,
+  "kkt_res": 1.610635327898389e-11,
+  "comp_slack": 8.773326190603933e-16,
+  "kkt_locked": true,
+  "active_pair_count": 231,
+  "total_pairs": 231,
+  "tightness": {
+    "eigs": [
+      3.2529543788256534,
+      4.088142135149647,
+      4.6589034860246965,
+      4.999999999999998,
+      4.999999999999999
+    ],
+    "target_eig": 4.4,
+    "rel_spread": 0.39705582299416947,
+    "is_tight": false,
+    "frame_potential": 98.99999999999994,
+    "welch_frame_potential": 96.8
+  },
+  "basin_hash": "29bb226b2c5e5c2b",
+  "pslq": null,
+  "p61": null,
+  "gos": {
+    "table_mu": 0.40824829,
+    "parsed_mu": 0.40824829046386424,
+    "new_mu": 0.4082482904638641,
+    "improvement": -4.638641137866273e-10,
+    "strict_beat_8dec": false,
+    "arb_100dps": null
+  },
+  "epistemic_tier": "Tier2_KKT_Locked"
+}

@@ -1,0 +1,69 @@
+{
+  "d": 3,
+  "n": 13,
+  "in_p61": true,
+  "in_gos": true,
+  "elapsed_sec": 20.780697099980898,
+  "lbfgs_m": 5,
+  "smem_bytes": 10512,
+  "mu_lower_bound": 0.59160798,
+  "mu_wave1_cuda": 0.622143872864323,
+  "mu_rrr_cpu": 0.622143872864323,
+  "mu_wave2_cuda": 0.622143872864323,
+  "mu_kkt_locked": 0.6221438728643229,
+  "mu_sq_kkt_locked": 0.3870629985426189,
+  "kkt_res": 5.163170642704749e-17,
+  "comp_slack": 1.2416525100301342e-14,
+  "kkt_locked": true,
+  "active_pair_count": 45,
+  "total_pairs": 78,
+  "tightness": {
+    "eigs": [
+      3.9181616238495125,
+      4.456711674457235,
+      4.625126701693256
+    ],
+    "target_eig": 4.333333333333333,
+    "rel_spread": 0.1631457871947101,
+    "is_tight": false,
+    "frame_potential": 56.6060664665664,
+    "welch_frame_potential": 56.333333333333336
+  },
+  "basin_hash": "741b01c22c16a416",
+  "pslq": {
+    "status": "NO_LOW_DEGREE_MINPOLY",
+    "base_residual": "8.92475953045e-205",
+    "mu_sq_50dps": "0.38706299854260638553115142606212320917565297646642598",
+    "accepted": false
+  },
+  "p61": {
+    "instanceId": "p61-d3-n13-v1",
+    "baseline_scoreStored": 387062998542618825,
+    "new_scoreStored": 387062998979895115,
+    "score_delta": 437276290,
+    "strict_beat": false,
+    "ulp_improvements": 4,
+    "exact_mu_sq_str": "616787629804367189488925800000866020/1593507081353452921174649880915483801",
+    "mu_quantized": 0.6221438732157499
+  },
+  "gos": {
+    "table_mu": 0.62214387,
+    "parsed_mu": 0.622143873000003,
+    "new_mu": 0.6221438728643229,
+    "improvement": -2.864322889983839e-09,
+    "strict_beat_8dec": false,
+    "arb_100dps": {
+      "dps": 100,
+      "mu_sq_str": "[0.3870629985426187773163495792024364835257378092577017127866318932477331912921597352540693647347296291 +/- 3.02e-101]",
+      "mu_str": "[0.6221438728643229009971631626183441452883793948767983946356926829937451217688786090325160267385215912 +/- 3.51e-101]",
+      "mu_upper_float": 0.6221438728643229,
+      "mu_lower_float": 0.6221438728643229,
+      "worst_pair": [
+        3,
+        5
+      ],
+      "interval_radius": 8.360906475500965e-121
+    }
+  },
+  "epistemic_tier": "Tier2_KKT_Locked"
+}

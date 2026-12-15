@@ -1,0 +1,14 @@
+{
+  "gpu_bytes_used": 0,
+  "cuda_visible_devices": "-1",
+  "n_clusters": 500,
+  "n_boot": 5000,
+  "elapsed_sec": 128.563507999992,
+  "mimo_elapsed_sec": 12.938048199983314,
+  "qst_elapsed_sec": 68.67585400003009,
+  "sparse_elapsed_sec": 46.9496057999786,
+  "mimo_neg_ctrl_passed": true,
+  "qst_neg_ctrl_passed": true,
+  "sparse_neg_ctrl_passed": true,
+  "all_negative_controls_passed_p_lt_001": true
+}

@@ -1,0 +1,142 @@
+{
+  "device_name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "elapsed_sec": 2.2662316999631003,
+  "max_grad_diff_overall": 9.615068192617227e-13,
+  "parity_rows": [
+    {
+      "d": 3,
+      "n": 5,
+      "batch": 8,
+      "beta": 20.0,
+      "max_abs_grad_diff": 1.3608726004012153e-15,
+      "max_abs_fval_diff": 2.220446049250313e-16,
+      "max_abs_mu_diff": 1.1102230246251565e-16,
+      "max_horizontal_orth_err": 6.206335383118183e-17
+    },
+    {
+      "d": 3,
+      "n": 5,
+      "batch": 8,
+      "beta": 500.0,
+      "max_abs_grad_diff": 3.316060734605784e-14,
+      "max_abs_fval_diff": 2.220446049250313e-16,
+      "max_abs_mu_diff": 1.1102230246251565e-16,
+      "max_horizontal_orth_err": 7.850462293418876e-17
+    },
+    {
+      "d": 3,
+      "n": 5,
+      "batch": 8,
+      "beta": 8000.0,
+      "max_abs_grad_diff": 5.3194749371862e-13,
+      "max_abs_fval_diff": 2.220446049250313e-16,
+      "max_abs_mu_diff": 1.1102230246251565e-16,
+      "max_horizontal_orth_err": 7.850462293418876e-17
+    },
+    {
+      "d": 4,
+      "n": 16,
+      "batch": 8,
+      "beta": 20.0,
+      "max_abs_grad_diff": 2.392542793299609e-15,
+      "max_abs_fval_diff": 2.220446049250313e-16,
+      "max_abs_mu_diff": 1.1102230246251565e-16,
+      "max_horizontal_orth_err": 3.469446951953614e-17
+    },
+    {
+      "d": 4,
+      "n": 16,
+      "batch": 8,
+      "beta": 500.0,
+      "max_abs_grad_diff": 6.013162193425857e-14,
+      "max_abs_fval_diff": 2.220446049250313e-16,
+      "max_abs_mu_diff": 1.1102230246251565e-16,
+      "max_horizontal_orth_err": 5.551115123125783e-17
+    },
+    {
+      "d": 4,
+      "n": 16,
+      "batch": 8,
+      "beta": 8000.0,
+      "max_abs_grad_diff": 9.615068192617227e-13,
+      "max_abs_fval_diff": 2.220446049250313e-16,
+      "max_abs_mu_diff": 1.1102230246251565e-16,
+      "max_horizontal_orth_err": 5.551115123125783e-17
+    },
+    {
+      "d": 6,
+      "n": 15,
+      "batch": 8,
+      "beta": 20.0,
+      "max_abs_grad_diff": 1.584010632086993e-15,
+      "max_abs_fval_diff": 1.1102230246251565e-16,
+      "max_abs_mu_diff": 1.1102230246251565e-16,
+      "max_horizontal_orth_err": 4.85722573273506e-17
+    },
+    {
+      "d": 6,
+      "n": 15,
+      "batch": 8,
+      "beta": 500.0,
+      "max_abs_grad_diff": 4.118388733453164e-14,
+      "max_abs_fval_diff": 1.1102230246251565e-16,
+      "max_abs_mu_diff": 1.1102230246251565e-16,
+      "max_horizontal_orth_err": 5.721958498152797e-17
+    },
+    {
+      "d": 6,
+      "n": 15,
+      "batch": 8,
+      "beta": 8000.0,
+      "max_abs_grad_diff": 6.582489772384336e-13,
+      "max_abs_fval_diff": 1.1102230246251565e-16,
+      "max_abs_mu_diff": 1.1102230246251565e-16,
+      "max_horizontal_orth_err": 7.632783294297951e-17
+    },
+    {
+      "d": 8,
+      "n": 49,
+      "batch": 4,
+      "beta": 20.0,
+      "max_abs_grad_diff": 1.3472894910096232e-15,
+      "max_abs_fval_diff": 1.1102230246251565e-16,
+      "max_abs_mu_diff": 2.220446049250313e-16,
+      "max_horizontal_orth_err": 2.797157557069881e-17
+    },
+    {
+      "d": 8,
+      "n": 49,
+      "batch": 4,
+      "beta": 500.0,
+      "max_abs_grad_diff": 6.011220137667539e-14,
+      "max_abs_fval_diff": 1.1102230246251565e-16,
+      "max_abs_mu_diff": 2.220446049250313e-16,
+      "max_horizontal_orth_err": 5.721958498152797e-17
+    },
+    {
+      "d": 8,
+      "n": 49,
+      "batch": 4,
+      "beta": 8000.0,
+      "max_abs_grad_diff": 9.611373661950523e-13,
+      "max_abs_fval_diff": 1.1102230246251565e-16,
+      "max_abs_mu_diff": 2.220446049250313e-16,
+      "max_horizontal_orth_err": 8.441528768080323e-17
+    }
+  ],
+  "negative_control_pert_grad_delta": 0.003795657314326526,
+  "polarity_verified": true,
+  "lbfgs_wrap_3_6_mu": 0.4472135954999581,
+  "bb_3_6_mu": 0.4472135954999583,
+  "max_envelope_8_49_default_44k": {
+    "m": 1,
+    "smem_bytes": 45056,
+    "mu": 0.3719311238618886
+  },
+  "max_envelope_8_49_optin_96k": {
+    "m": 5,
+    "smem_bytes": 95232,
+    "mu": 0.3709994960334942
+  },
+  "passed": true
+}

@@ -1,0 +1,66 @@
+{
+  "d": 5,
+  "n": 15,
+  "in_p61": true,
+  "in_gos": true,
+  "elapsed_sec": 1.686784399964381,
+  "lbfgs_m": 5,
+  "smem_bytes": 19152,
+  "mu_lower_bound": 0.3779644730092272,
+  "mu_wave1_cuda": 0.37993678285150934,
+  "mu_rrr_cpu": 0.3799367828515092,
+  "mu_wave2_cuda": 0.37993678285150934,
+  "mu_kkt_locked": 0.37993678285151034,
+  "mu_sq_kkt_locked": 0.14435195896355574,
+  "kkt_res": 5.0533027488962404e-12,
+  "comp_slack": 1.727673062922432e-15,
+  "kkt_locked": true,
+  "active_pair_count": 100,
+  "total_pairs": 105,
+  "tightness": {
+    "eigs": [
+      2.728233177281052,
+      2.7282331772810537,
+      3.0550813357229867,
+      3.2442261548574516,
+      3.2442261548574582
+    ],
+    "target_eig": 3.0,
+    "rel_spread": 0.17199765919213542,
+    "is_tight": false,
+    "frame_potential": 45.27004119483946,
+    "welch_frame_potential": 45.0
+  },
+  "basin_hash": "8cfc189f612d7e6b",
+  "pslq": null,
+  "p61": {
+    "instanceId": "p61-d5-n15-v1",
+    "baseline_scoreStored": 144351958965111366,
+    "new_scoreStored": 144351959159887264,
+    "score_delta": 194775898,
+    "strict_beat": false,
+    "ulp_improvements": 12,
+    "exact_mu_sq_str": "2151430864380473150180026607748482/14904064183829352198685504367708925",
+    "mu_quantized": 0.3799367831098843
+  },
+  "gos": {
+    "table_mu": 0.37993678,
+    "parsed_mu": 0.3799367828515093,
+    "new_mu": 0.37993678285151034,
+    "improvement": -2.8515103611681525e-09,
+    "strict_beat_8dec": false,
+    "arb_100dps": {
+      "dps": 100,
+      "mu_sq_str": "[0.1443519589635556834458841659044666016774705593114562683671498052165432102451104965330092862492404588 +/- 4.58e-101]",
+      "mu_str": "[0.3799367828515102898366054911298989642381444978974300011044816423249719932921513540592883791518935555 +/- 2.25e-101]",
+      "mu_upper_float": 0.3799367828515103,
+      "mu_lower_float": 0.3799367828515103,
+      "worst_pair": [
+        9,
+        11
+      ],
+      "interval_radius": 6.610660187495573e-121
+    }
+  },
+  "epistemic_tier": "Tier2_KKT_Locked"
+}

@@ -1,0 +1,45 @@
+{
+  "d": 4,
+  "n": 30,
+  "in_p61": false,
+  "in_gos": true,
+  "elapsed_sec": 7.340731899952516,
+  "lbfgs_m": 5,
+  "smem_bytes": 29952,
+  "mu_lower_bound": 0.5547002,
+  "mu_wave1_cuda": 0.577350057781163,
+  "mu_rrr_cpu": 0.577350057781163,
+  "mu_wave2_cuda": 0.577350057781163,
+  "mu_kkt_locked": 0.577350057781163,
+  "mu_sq_kkt_locked": 0.3333330892199122,
+  "kkt_res": 6.000729951373779e-08,
+  "comp_slack": 1.637112882649384e-15,
+  "kkt_locked": false,
+  "active_pair_count": 165,
+  "total_pairs": 435,
+  "tightness": {
+    "eigs": [
+      5.819669189442131,
+      7.462438547775427,
+      8.306808980336884,
+      8.411083282445563
+    ],
+    "target_eig": 7.5,
+    "rel_spread": 0.3455218790671244,
+    "is_tight": false,
+    "frame_potential": 229.3059359739074,
+    "welch_frame_potential": 225.0
+  },
+  "basin_hash": "b91b835de5b0da22",
+  "pslq": null,
+  "p61": null,
+  "gos": {
+    "table_mu": 0.57735006,
+    "parsed_mu": 0.577350057781163,
+    "new_mu": 0.577350057781163,
+    "improvement": 2.218837003020724e-09,
+    "strict_beat_8dec": false,
+    "arb_100dps": null
+  },
+  "epistemic_tier": "Tier3_Numerical_Frontier"
+}

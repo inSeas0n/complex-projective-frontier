@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+lean/.lake/
+paper/*.pdf
+paper/*.tar.gz
+*.aux
+*.log
+*.out
+*.toc
+artifacts/tmp/

@@ -1,0 +1,42 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "complex-projective-frontier",
+  "version": "1.0.0",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "description": "Formally audited complex projective line packings in CP^{d-1} covering 100% of open d=3..7 (n<=49) Game of Sloanes cells and all 25 P61 cells: 186 pure Init-only Lean 4.36.0 theorems across 20 files (exact Z[zeta_42] (6,48) AMUB, tight (3,15), closed-form (4,9), cubic (4,12), 7 BigInt n<=24 GoS certs), 45 degree-8 Delsarte-Jacobi lower bounds, 43 strictly KKT-locked beats vs. merged Game of Sloanes main e43ad02a (7 beating all 21 pending open PRs #11-#31 + 17 ties), 4 newly isolated 200-digit PSLQ minimal polynomials, sm_89 CUDA NVRTC engine, and CPU-only MIMO, QST, and sparse recovery benchmarks.",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "codeRepository": "https://github.com/inSeas0n/complex-projective-frontier",
+  "url": "https://jordanendres.com",
+  "license": [
+    "https://spdx.org/licenses/MIT.html",
+    "https://spdx.org/licenses/CC0-1.0.html",
+    "https://spdx.org/licenses/CC-BY-4.0.html"
+  ],
+  "programmingLanguage": [
+    "Python",
+    "Lean 4",
+    "CUDA"
+  ],
+  "keywords": [
+    "complex projective packing",
+    "Grassmannian line packing",
+    "SIC-POVM",
+    "mutually unbiased bases",
+    "Delsarte bound",
+    "Lean 4",
+    "quantum state tomography",
+    "non-coherent MIMO",
+    "compressed sensing"
+  ]
+}

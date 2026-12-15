@@ -1,0 +1,71 @@
+{
+  "d": 5,
+  "n": 8,
+  "in_p61": true,
+  "in_gos": true,
+  "elapsed_sec": 13.377230299985968,
+  "lbfgs_m": 5,
+  "smem_bytes": 10752,
+  "mu_lower_bound": 0.29277002188455997,
+  "mu_wave1_cuda": 0.29520807648703123,
+  "mu_rrr_cpu": 0.29520807648703123,
+  "mu_wave2_cuda": 0.29520807648703123,
+  "mu_kkt_locked": 0.2952080764870208,
+  "mu_sq_kkt_locked": 0.08714780842316673,
+  "kkt_res": 2.123184078879663e-17,
+  "comp_slack": 7.44260724480127e-17,
+  "kkt_locked": true,
+  "active_pair_count": 28,
+  "total_pairs": 28,
+  "tightness": {
+    "eigs": [
+      1.3956297882422763,
+      1.5182946431057172,
+      1.6599553036928179,
+      1.6764917216260478,
+      1.7496285433331407
+    ],
+    "target_eig": 1.6,
+    "rel_spread": 0.2212492219317902,
+    "is_tight": false,
+    "frame_potential": 12.88027727169733,
+    "welch_frame_potential": 12.8
+  },
+  "basin_hash": "37d3598eedd61a3e",
+  "pslq": {
+    "status": "NO_LOW_DEGREE_MINPOLY",
+    "base_residual": "1.02278944759e-208",
+    "mu_sq_50dps": "0.08714780842316663516782263608230564935657579411096751",
+    "accepted": false
+  },
+  "p61": {
+    "instanceId": "p61-d5-n8-v1",
+    "baseline_scoreStored": 87147808423183894,
+    "new_scoreStored": 87147808562183620,
+    "score_delta": 138999726,
+    "strict_beat": false,
+    "ulp_improvements": 10,
+    "exact_mu_sq_str": "100852733770098309/1157260698048828736",
+    "mu_quantized": 0.29520807672247656
+  },
+  "gos": {
+    "table_mu": 0.29520808,
+    "parsed_mu": 0.29520807648703123,
+    "new_mu": 0.2952080764870208,
+    "improvement": 3.512979185327225e-09,
+    "strict_beat_8dec": false,
+    "arb_100dps": {
+      "dps": 100,
+      "mu_sq_str": "[0.08714780842316667650307557378289715258626085793892808429351085425749108256219152320547432727918175628 +/- 2.24e-102]",
+      "mu_str": "[0.2952080764870207213875246263961834593079284895217153991047208845625057629197119254759594000325704591 +/- 4.27e-101]",
+      "mu_upper_float": 0.29520807648702074,
+      "mu_lower_float": 0.29520807648702074,
+      "worst_pair": [
+        2,
+        4
+      ],
+      "interval_radius": 4.06330309877477e-121
+    }
+  },
+  "epistemic_tier": "Tier2_KKT_Locked"
+}

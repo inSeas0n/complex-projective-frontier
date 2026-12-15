@@ -1,0 +1,457 @@
+{
+  "audited_date_utc": "2026-12-15",
+  "upstream_repo": "gnikylime/GameofSloanes",
+  "upstream_main_commit_sha": "e43ad02ab7830cb7d0352d9e415c99f7f2014077",
+  "open_pr_numbers_audited": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "open_pr_count": 21,
+  "unique_open_pr_cells_d3_to_7_n_le_49": 70,
+  "summary_vs_our_43_merged_main_kkt_records": {
+    "strictly_beat_all_open_prs_ge_1e8": 7,
+    "tied_within_1e8_with_best_open_pr": 17,
+    "superseded_by_pending_open_pr": 19
+  },
+  "best_open_pr_by_cell": {
+    "3x14": {
+      "mu": 0.6376305149418612,
+      "pr_number": 12,
+      "pr_author": "tretoef-estrella",
+      "filename": "3x14_ral.txt"
+    },
+    "3x22": {
+      "mu": 0.7034190754376974,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "3x22_owhs.txt"
+    },
+    "3x24": {
+      "mu": 0.7190647707373807,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "3x24_bmea.txt"
+    },
+    "3x25": {
+      "mu": 0.7252679540620356,
+      "pr_number": 24,
+      "pr_author": "kelvinfkr",
+      "filename": "3x25_kfr.txt"
+    },
+    "3x26": {
+      "mu": 0.7290570691001694,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "3x26_owhs.txt"
+    },
+    "3x27": {
+      "mu": 0.7326684680750665,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "3x27_owhs.txt"
+    },
+    "3x29": {
+      "mu": 0.7407491523890394,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "3x29_bmea.txt"
+    },
+    "3x30": {
+      "mu": 0.7439421001044764,
+      "pr_number": 14,
+      "pr_author": "dustinmixon",
+      "filename": "3x30_sol.txt"
+    },
+    "3x32": {
+      "mu": 0.7479719271068879,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "3x32_owhs.txt"
+    },
+    "3x35": {
+      "mu": 0.7593209345910232,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "3x35_bmea.txt"
+    },
+    "3x38": {
+      "mu": 0.7718841532949353,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "3x38_bmea.txt"
+    },
+    "3x40": {
+      "mu": 0.7771867013770687,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "3x40_bmea.txt"
+    },
+    "3x41": {
+      "mu": 0.7784778326431422,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "3x41_bmea.txt"
+    },
+    "3x46": {
+      "mu": 0.7942836704171088,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "3x46_bmea.txt"
+    },
+    "3x47": {
+      "mu": 0.7968423175939635,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "3x47_owhs.txt"
+    },
+    "3x48": {
+      "mu": 0.7989512023461741,
+      "pr_number": 19,
+      "pr_author": "arhancanli",
+      "filename": "3x48_ARC.txt"
+    },
+    "3x49": {
+      "mu": 0.8014002929078315,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "3x49_bmea.txt"
+    },
+    "4x11": {
+      "mu": 0.42514703723865394,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "4x11_owhs.txt"
+    },
+    "4x22": {
+      "mu": 0.545417450288378,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "4x22_owhs.txt"
+    },
+    "4x25": {
+      "mu": 0.5664639832040053,
+      "pr_number": 22,
+      "pr_author": "lefrager-lab",
+      "filename": "4x25_lfrg.txt"
+    },
+    "4x26": {
+      "mu": 0.5713217314786557,
+      "pr_number": 24,
+      "pr_author": "kelvinfkr",
+      "filename": "4x26_kfr.txt"
+    },
+    "4x28": {
+      "mu": 0.5771170599259039,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "4x28_bmea.txt"
+    },
+    "4x29": {
+      "mu": 0.577326297780224,
+      "pr_number": 27,
+      "pr_author": "kelvinfkr",
+      "filename": "4x29_kfr.txt"
+    },
+    "4x42": {
+      "mu": 0.6241372717195669,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "4x42_owhs.txt"
+    },
+    "4x43": {
+      "mu": 0.6268900357376564,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "4x43_owhs.txt"
+    },
+    "4x45": {
+      "mu": 0.6320599453862044,
+      "pr_number": 22,
+      "pr_author": "lefrager-lab",
+      "filename": "4x45_lfrg.txt"
+    },
+    "4x48": {
+      "mu": 0.643425504760055,
+      "pr_number": 13,
+      "pr_author": "tretoef-estrella",
+      "filename": "4x48_ral.txt"
+    },
+    "4x49": {
+      "mu": 0.6463195106701172,
+      "pr_number": 19,
+      "pr_author": "arhancanli",
+      "filename": "4x49_ARC.txt"
+    },
+    "5x32": {
+      "mu": 0.48681471998544895,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "5x32_bmea.txt"
+    },
+    "5x33": {
+      "mu": 0.4909037936861862,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "5x33_bmea.txt"
+    },
+    "5x34": {
+      "mu": 0.4969525386302551,
+      "pr_number": 22,
+      "pr_author": "lefrager-lab",
+      "filename": "5x34_lfrg.txt"
+    },
+    "5x35": {
+      "mu": 0.49851178411498076,
+      "pr_number": 19,
+      "pr_author": "arhancanli",
+      "filename": "5x35_ARC.txt"
+    },
+    "5x36": {
+      "mu": 0.49931760537131487,
+      "pr_number": 17,
+      "pr_author": "JosiahPark",
+      "filename": "5x36_grai.txt"
+    },
+    "5x37": {
+      "mu": 0.4994736814170724,
+      "pr_number": 24,
+      "pr_author": "kelvinfkr",
+      "filename": "5x37_kfr.txt"
+    },
+    "5x38": {
+      "mu": 0.4999780767482981,
+      "pr_number": 22,
+      "pr_author": "lefrager-lab",
+      "filename": "5x38_lfrg.txt"
+    },
+    "5x47": {
+      "mu": 0.5289906412843637,
+      "pr_number": 14,
+      "pr_author": "dustinmixon",
+      "filename": "5x47_sol.txt"
+    },
+    "5x48": {
+      "mu": 0.5347052349736219,
+      "pr_number": 30,
+      "pr_author": "kelvinfkr",
+      "filename": "5x48_krf.txt"
+    },
+    "5x49": {
+      "mu": 0.54003193017731,
+      "pr_number": 28,
+      "pr_author": "kelvinfkr",
+      "filename": "5x49_krf.txt"
+    },
+    "6x15": {
+      "mu": 0.3273904717173698,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "6x15_owhs.txt"
+    },
+    "6x18": {
+      "mu": 0.34313686230458834,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "6x18_owhs.txt"
+    },
+    "6x19": {
+      "mu": 0.34924736814806384,
+      "pr_number": 14,
+      "pr_author": "dustinmixon",
+      "filename": "6x19_sol.txt"
+    },
+    "6x20": {
+      "mu": 0.3520350698800886,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "6x20_owhs.txt"
+    },
+    "6x24": {
+      "mu": 0.3696053676390932,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "6x24_bmea.txt"
+    },
+    "6x38": {
+      "mu": 0.4167504373839114,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "6x38_bmea.txt"
+    },
+    "6x39": {
+      "mu": 0.4215550659381709,
+      "pr_number": 24,
+      "pr_author": "kelvinfkr",
+      "filename": "6x39_kfr.txt"
+    },
+    "6x40": {
+      "mu": 0.4245422957272567,
+      "pr_number": 14,
+      "pr_author": "dustinmixon",
+      "filename": "6x40_sol.txt"
+    },
+    "6x41": {
+      "mu": 0.4292856905106028,
+      "pr_number": 29,
+      "pr_author": "kelvinfkr",
+      "filename": "6x41_krf.txt"
+    },
+    "6x42": {
+      "mu": 0.4311629053230762,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "6x42_bmea.txt"
+    },
+    "6x43": {
+      "mu": 0.44051386925137703,
+      "pr_number": 26,
+      "pr_author": "kelvinfkr",
+      "filename": "6x43_kfr.txt"
+    },
+    "6x44": {
+      "mu": 0.4458971106729011,
+      "pr_number": 17,
+      "pr_author": "JosiahPark",
+      "filename": "6x44_grai.txt"
+    },
+    "6x45": {
+      "mu": 0.45112660942111066,
+      "pr_number": 17,
+      "pr_author": "JosiahPark",
+      "filename": "6x45_grai.txt"
+    },
+    "6x46": {
+      "mu": 0.455410437265653,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "6x46_bmea.txt"
+    },
+    "6x47": {
+      "mu": 0.45853134706547355,
+      "pr_number": 24,
+      "pr_author": "kelvinfkr",
+      "filename": "6x47_kfr.txt"
+    },
+    "6x48": {
+      "mu": 0.44095855184409855,
+      "pr_number": 31,
+      "pr_author": "RyanFDing",
+      "filename": "6x48_rfd.txt"
+    },
+    "6x49": {
+      "mu": 0.46566441355826055,
+      "pr_number": 24,
+      "pr_author": "kelvinfkr",
+      "filename": "6x49_kfr.txt"
+    },
+    "7x16": {
+      "mu": 0.2927726127172442,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "7x16_owhs.txt"
+    },
+    "7x17": {
+      "mu": 0.29882833713749657,
+      "pr_number": 24,
+      "pr_author": "kelvinfkr",
+      "filename": "7x17_kfr.txt"
+    },
+    "7x18": {
+      "mu": 0.3040927083726171,
+      "pr_number": 24,
+      "pr_author": "kelvinfkr",
+      "filename": "7x18_kfr.txt"
+    },
+    "7x19": {
+      "mu": 0.3087513301391314,
+      "pr_number": 24,
+      "pr_author": "kelvinfkr",
+      "filename": "7x19_kfr.txt"
+    },
+    "7x20": {
+      "mu": 0.3130761407816107,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "7x20_bmea.txt"
+    },
+    "7x21": {
+      "mu": 0.3172004862419989,
+      "pr_number": 24,
+      "pr_author": "kelvinfkr",
+      "filename": "7x21_kfr.txt"
+    },
+    "7x22": {
+      "mu": 0.3212470867303511,
+      "pr_number": 24,
+      "pr_author": "kelvinfkr",
+      "filename": "7x22_kfr.txt"
+    },
+    "7x23": {
+      "mu": 0.32528390588457884,
+      "pr_number": 24,
+      "pr_author": "kelvinfkr",
+      "filename": "7x23_kfr.txt"
+    },
+    "7x24": {
+      "mu": 0.32889059362112955,
+      "pr_number": 25,
+      "pr_author": "kelvinfkr",
+      "filename": "7x24_kfr.txt"
+    },
+    "7x25": {
+      "mu": 0.3317489636427115,
+      "pr_number": 24,
+      "pr_author": "kelvinfkr",
+      "filename": "7x25_kfr.txt"
+    },
+    "7x26": {
+      "mu": 0.33307187437531577,
+      "pr_number": 20,
+      "pr_author": "TheBenMeadows",
+      "filename": "7x26_bmea.txt"
+    },
+    "7x29": {
+      "mu": 0.34054289311848035,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "7x29_owhs.txt"
+    },
+    "7x30": {
+      "mu": 0.3445250678952911,
+      "pr_number": 23,
+      "pr_author": "angusforbes",
+      "filename": "7x30_agf.txt"
+    },
+    "7x31": {
+      "mu": 0.34935941870298215,
+      "pr_number": 18,
+      "pr_author": "owhs",
+      "filename": "7x31_owhs.txt"
+    },
+    "7x32": {
+      "mu": 0.35151861118592737,
+      "pr_number": 24,
+      "pr_author": "kelvinfkr",
+      "filename": "7x32_kfr.txt"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Complex Projective Packing Frontier: Constructive Lean 4 Bounds, Cyclotomic Gauss-Sum AMUBs, Degree-8 Delsarte-Jacobi Certificates, and Physical MIMO/QST/Sparse Recovery",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "publication_date": "2026-12-15",
+  "description": "Formally verified complex projective line packings in CP^{d-1} across 100% of open d=3..7 (n<=49) Game of Sloanes cells and all 25 P61 cells: 186 pure Init-only Lean 4.36.0 theorems across 20 files + 7 failing negative controls (including exact Z[zeta_42] (6,48) AMUB, exact tight (3,15) coordinate proof, closed-form (4,9) Heron proof, cubic (4,12) resultant, and 7 BigInt n<=24 GoS certs), 45 degree-8 rational Complex Delsarte-Jacobi lower bounds, 43 strictly KKT-locked improvements vs. merged Game of Sloanes main e43ad02a (7/7 OpenAI; 7 strictly beating all 21 pending May-Dec 2026 open PRs #11-#31 plus 17 independent KKT ties), 4 newly isolated 200-digit PSLQ minimal polynomials, zero-header sm_89 CUDA NVRTC engine, and strictly CPU-only physical MIMO, Conic-Weighted QST, and OMP/BPDN sparse recovery benchmarks.",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "complex projective packing",
+    "Grassmannian line packing",
+    "SIC-POVM",
+    "mutually unbiased bases",
+    "Gauss sums",
+    "Delsarte linear programming bound",
+    "Lean 4",
+    "quantum state tomography",
+    "non-coherent MIMO",
+    "compressed sensing"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/complex-projective-frontier",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Hybrid licensing: MIT for code, CC0-1.0 for coordinates/datasets/witnesses, CC-BY-4.0 for technical monograph. Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC or Google DeepMind."
+}

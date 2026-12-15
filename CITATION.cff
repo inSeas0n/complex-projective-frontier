@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this software, formal proofs, or complex projective packing datasets, please cite this work."
+title: "Complex Projective Packing Frontier: Constructive Lean 4 Bounds, Cyclotomic Gauss-Sum AMUBs, Degree-8 Delsarte-Jacobi Certificates, and Physical MIMO/QST/Sparse Recovery"
+version: 1.0.0
+date-released: "2026-12-15"
+type: software
+authors:
+  - family-names: Endres
+    given-names: Jordan D.
+    email: jdendres93@gmail.com
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+    website: "https://jordanendres.com"
+repository-code: "https://github.com/inSeas0n/complex-projective-frontier"
+url: "https://jordanendres.com"
+license:
+  - MIT
+  - CC0-1.0
+  - CC-BY-4.0
+keywords:
+  - complex projective packing
+  - Grassmannian line packing
+  - equiangular tight frames
+  - SIC-POVM
+  - mutually unbiased bases
+  - Gauss sums
+  - Delsarte linear programming bound
+  - Lean 4
+  - formal verification
+  - quantum state tomography
+  - non-coherent MIMO
+  - compressed sensing
+abstract: >-
+  A formally audited computational, algebraic, and physical-application study of optimal
+  line packings in complex projective space CP^{d-1} covering 100% of all 178 open
+  d=3..7 (n<=49) Game of Sloanes cells and all 25 MinMax Arena Problem P61 cells.
+  Includes 186 pure Init-only Lean 4.36.0 theorems across 20 files (zero Mathlib, zero
+  sorryAx, zero Classical.choice, zero native_decide) with 7 failing negative controls,
+  four exact algebraic Tier 1a certificates (Z[zeta_42] Gauss-sum (6,48) AMUB mu=sqrt(7)/6,
+  tight (3,15) in Z[sqrt(17),sqrt(2),sqrt(7-sqrt(17)),i], closed-form (4,9) in Z[sqrt(29)],
+  and equiangular cubic (4,12) resultant), 7 BigInt GoS record certs (all n<=24), 43 strictly
+  KKT-locked beats vs. merged Game of Sloanes main e43ad02a (7/7 OpenAI; 7 strictly beating
+  all 21 pending May-Dec 2026 open PRs #11-#31 plus 17 independent KKT ties), 45 degree-8
+  rational Delsarte-Jacobi lower-bound sharpenings, 4 newly isolated 200-digit PSLQ minimal
+  polynomials, and CPU-only physical MIMO, Conic-Weighted QST, and OMP/BPDN benchmarks.

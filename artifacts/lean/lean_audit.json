@@ -1,0 +1,154 @@
+{
+  "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "production_files_verified": 20,
+  "public_theorems_audited": 186,
+  "axioms_union": [
+    "Quot.sound",
+    "propext"
+  ],
+  "allowed_axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "negative_controls_verified": 7,
+  "strict_results": [
+    {
+      "file": "ComplexProjective.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "ComplexProjectiveCerts.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_Exact_3x15_Tight.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_Exact_4x12_Cubic.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_Exact_4x9_Algebraic.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_Exact_6x48_Zeta42.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_GoS_3x22.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_GoS_4x11.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_GoS_4x22.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_GoS_6x15.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_GoS_6x19.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_GoS_6x20.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_GoS_7x21.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_MinPoly_3x15.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_MinPoly_3x5.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_MinPoly_3x8.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_MinPoly_4x12.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_MinPoly_4x6.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_MinPoly_4x9.lean",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "file": "certs/Cert_MinPoly_7x10.lean",
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "negative_controls": [
+    {
+      "file": "neg/neg_bad_pair_tamper.lean",
+      "returncode": 1,
+      "matched_pattern": "Tactic `decide` proved that the proposition"
+    },
+    {
+      "file": "neg/neg_delsarte_tamper_positive_bernstein.lean",
+      "returncode": 1,
+      "matched_pattern": "Tactic `decide` proved that the proposition"
+    },
+    {
+      "file": "neg/neg_false_tightness_claim.lean",
+      "returncode": 1,
+      "matched_pattern": "omega could not prove"
+    },
+    {
+      "file": "neg/neg_lev2_wrong_sign.lean",
+      "returncode": 1,
+      "matched_pattern": "omega could not prove"
+    },
+    {
+      "file": "neg/neg_non_unit_norm_cheat.lean",
+      "returncode": 1,
+      "matched_pattern": "Tactic `decide` proved that the proposition"
+    },
+    {
+      "file": "neg/neg_orthoplex_n_gt_d2.lean",
+      "returncode": 1,
+      "matched_pattern": "omega could not prove"
+    },
+    {
+      "file": "neg/neg_welch_below_bound.lean",
+      "returncode": 1,
+      "matched_pattern": "omega could not prove"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,58 @@
+{
+  "d": 4,
+  "n": 49,
+  "in_p61": false,
+  "in_gos": true,
+  "elapsed_sec": 4.862819900037721,
+  "lbfgs_m": 5,
+  "smem_bytes": 48192,
+  "mu_lower_bound": 0.6130579091733505,
+  "mu_wave1_cuda": 0.6463285045161141,
+  "mu_rrr_cpu": 0.646328504516114,
+  "mu_wave2_cuda": 0.6463285045161141,
+  "mu_kkt_locked": 0.6463193275896217,
+  "mu_sq_kkt_locked": 0.4177286732159008,
+  "kkt_res": 7.870053522947021e-17,
+  "comp_slack": 1.3364305659198645e-13,
+  "kkt_locked": true,
+  "active_pair_count": 280,
+  "total_pairs": 1176,
+  "tightness": {
+    "eigs": [
+      11.926988098778539,
+      12.154459641865008,
+      12.332770600124398,
+      12.585781659232065
+    ],
+    "target_eig": 12.25,
+    "rel_spread": 0.05377906615947155,
+    "is_tight": false,
+    "frame_potential": 600.4830649432851,
+    "welch_frame_potential": 600.25
+  },
+  "basin_hash": "ec149df39e1ac1dd",
+  "pslq": null,
+  "p61": null,
+  "gos": {
+    "table_mu": 0.6463285,
+    "parsed_mu": 0.646328504516114,
+    "new_mu": 0.6463193275896217,
+    "improvement": 9.172410378233131e-06,
+    "strict_beat_8dec": true,
+    "arb_100dps": {
+      "dps": 100,
+      "mu_sq_str": "[0.4177286732159006135594687642812575613945950348116642766567220461742576821683919112224024814999749836 +/- 4.77e-101]",
+      "mu_str": "[0.6463193275896216099165290173975395073465883847493543014313788540590256070502242003414484550857128262 +/- 7.34e-103]",
+      "mu_upper_float": 0.6463193275896216,
+      "mu_lower_float": 0.6463193275896216,
+      "worst_pair": [
+        18,
+        20
+      ],
+      "interval_radius": 9.154953023731483e-121
+    },
+    "exported_txt_mu": 0.6463193275896217,
+    "export_drift": 0.0
+  },
+  "epistemic_tier": "Tier2_KKT_Locked"
+}

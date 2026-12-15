@@ -1,0 +1,442 @@
+\documentclass[10pt]{article}
+\usepackage{jdendres-report}
+\setlength{\headheight}{19pt}
+\usepackage{tikz}
+
+\jdCategory{TECHNICAL MONOGRAPH}
+\jdVersion{v1.0.0}
+\jdDate{December 2026}
+\jdRunningTitle{Complex Projective Packing Frontier}
+\jdRepo{https://github.com/inSeas0n/complex-projective-frontier}{github.com/inSeas0n/complex-projective-frontier}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdTitle{Complex Projective Packing Frontier: Constructive Lean 4 Bounds, Exact Cyclotomic and Algebraic Certificates, Degree-8 Delsarte--Jacobi Sharpening, and Physical MIMO, QST, and Sparse Recovery}
+
+\begin{document}
+\jdMakeTitle
+
+\begin{jdabstract}
+We present a formally audited mathematical, computational, and physical-application study of optimal line packings in complex projective space $\mathbb{CP}^{d-1}$, unifying MinMax Arena Problem~\texttt{P61} ($25$ integer-grid benchmark cells) and \textbf{100\% exhaustive coverage} of all $178$ open cells across $d \in \{3,\dots,7\}$, $n \le 49$ in the live \texttt{gnikylime/GameofSloanes} database ($262$ audited cells, pinned at commit \texttt{e43ad02a}).
+Our contributions span three verified pillars under a strict four-tier epistemic hierarchy (Tier~1a unconditional Lean, Tier~1b conditional Lean, Tier~2 KKT/Arb/PSLQ, and Tier~3 numerical frontier).
+First, we formalize \textbf{186 public theorems across 20 pure \texttt{Init}-only Lean~4.36.0 modules} (zero Mathlib, zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}, zero \texttt{grind}) audited alongside $7$ failing negative controls, certifying unconditional Welch, Complex Orthoplex, division-free Level-2 tensor Levenshtein-2, and Farkas KKT bounds, classical designs including Hoggar $(8,64)$ ($\mu^2 = 1/9$) and Zauner $(4,16)$ ($\mu^2 = 1/5$), $45$ degree-$\le 8$ rational Complex Delsarte--Jacobi LP lower-bound sharpenings (up to $+0.0711$ on $(3,39)$), \textbf{four flagship exact algebraic certificates}, and all $7$ newly broken records with $n \le 24$.
+Second, via a zero-header shared-memory FP64 \texttt{sm\_89} CUDA NVRTC adaptive L-BFGS engine (gradient parity $9.62 \times 10^{-13}$) coupled to CPU Elser RRR and Clarabel SOCP Farkas KKT locking, we lock $168/178$ cells ($25/25$ \texttt{P61}), strictly beat \textbf{43 live merged \texttt{GameofSloanes} (\texttt{e43ad02a}) records} under a strict KKT-locked gate (including \textbf{7/7 OpenAI \texttt{*\_oai.txt} baselines}, with $5$ unlocked $d=7$ beats separated into Tier~3)---of which \textbf{7 strictly beat all 21 unmerged May--Dec 2026 open PRs (\texttt{\#11}--\texttt{\#31})} and $17$ independently tie the best open PR within $10^{-8}$---and isolate \textbf{4 new perturbation-verified 200-digit PSLQ minimal polynomials}: $(3,15)$ tight quadratic $16t^2 - 9t + 1$, $(4,9)$ quadratic $5t^2 - 7t + 1$, $(4,12)$ equiangular cubic $81t^3 - 56t^2 + 13t - 1$, and $(7,10)$ equiangular quartic $3481t^4 - 3036t^3 + 622t^2 - 44t + 1$.
+Highlight exact algebraic results: (i)~blind GPU search rediscovered the exact $\mathbb{F}_7$ multiplicative-character Gauss-sum 8-basis AMUB in $\mathbb{C}^6$ ($n=48$, $\mu = \sqrt{7}/6$), absent from merged \texttt{GameofSloanes} (\texttt{e43ad02a}), proving it unconditionally in $\mathbb{Z}[\zeta_{42}]$ (tying unmerged Dec~11 PR~\texttt{\#31} on $(6,48)$ while shattering $(6,44)\text{--}(6,47)$ across all open PRs by $-1.11\%$ to $-3.83\%$); (ii)~we reconstruct and prove with the \emph{empty axiom set} \texttt{[]} both the explicit $15$-vector tight $(3,15)$ packing ($\mu = (1+\sqrt{17})/8$) and the closed-form $\mathbb{Z}_3\times\mathbb{Z}_2 + \mathbb{Z}_3$ $(4,9)$ Heron existence theorem in $\mathbb{Z}[\sqrt{29}]$, plus the universal cubic resultant linking $(4,12)$'s frame-operator eigenvalue $3\lambda^3 - 11\lambda^2 + 6\lambda - 9 = 0$ to $\mu^2$.
+Third, strictly CPU-only physical benchmarks ($n_{\text{boot}} = 5{,}000$, $500$ clusters; all degenerate-cone controls $p = 0.0002 < 0.001$) quantify non-coherent MIMO gains, uncover a dimension-dependent phase reversal in Conic-Weighted QST between $d=3$ (where overcomplete packings beat SIC/MUB 2-designs) and $(4,32)$ (where conic-weight imbalance favors 2-designs by $2.6\times$), and separate OMP coherence dominance from BPDN Gram-spectrum sensitivity.
+\end{jdabstract}
+
+\jdkpistrip
+  {186 / 7}{Init-only Lean 4.36.0 theorems \& failing negative controls}
+  {43 / 7}{KKT beats vs.\ main / vs.\ all 21 open PRs}
+  {45 / +0.0711}{Degree-8 Delsarte--Jacobi rational lower bounds}
+  {4 Exact / 0 B}{Exact algebraic Lean certs; CPU-only Pillar III ($p=0.0002$)}
+
+\section{Introduction and Epistemic Architecture}
+
+Packing $n$ one-dimensional complex subspaces (lines) in complex projective space $\mathbb{CP}^{d-1}$ to minimize their worst-case coherence
+\begin{equation}\label{eq:coherence}
+  \mu(\Phi) \;=\; \max_{1 \le i < j \le n} \bigl|\langle \varphi_i, \varphi_j \rangle\bigr|,
+  \qquad \varphi_j \in \mathbb{C}^d,\; \|\varphi_j\|_2 = 1,
+\end{equation}
+is a foundational problem linking frame theory, algebraic combinatorics, non-coherent wireless communications, quantum state tomography (QST), and compressed sensing~\cite{Welch1974,ConwayHardinSloane1996,JasperKingMixon2019}.
+Unlike real projective packings in $\mathrm{Gr}(1, \mathbb{R}^d)$, complex phases double the tangent dimension of the quotient manifold $\bigl(\mathbb{S}^{2d-1}/\mathbb{T}\bigr)^n / \mathrm{U}(d)$ to $2dn - d^2 - n$, admit tight frames up to Gerzon's bound $n = d^2$ (SIC-POVMs) and $d+1$ mutually unbiased bases (MUBs) in prime-power dimensions, and break tight-frame optimality cleanly for generic cardinalities where $n$ misses algebraic designs.
+
+A persistent failure mode in computational geometry and packing research is epistemic conflation: mixing unverified floating-point upper bounds, heuristically rounded polynomial lower bounds, and formally proved theorems into undifferentiated scorecards.
+We eliminate that ambiguity by enforcing the four-tier epistemic contract in Table~\ref{tab:tiers}.
+Every certificate, witness, negative control, and benchmark artifact is reproducible from a single CPU-only command (\texttt{uv run --no-sync python verify\_all.py}) audited against an LF-only cryptographic ledger (\texttt{SHA256SUMS.txt}).
+
+\begin{table}[htbp]
+\centering
+\caption{Strict four-tier epistemic hierarchy enforced across all artifacts, formal proofs, and claims.}
+\label{tab:tiers}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}@{}}
+\toprule
+\jdheadrow \textbf{Epistemic Tier} & \textbf{Mechanical Verification Gate} & \textbf{Certified Scope Delivered in This Work} \\
+\midrule
+\textbf{Tier 1a}\newline Unconditional Lean & Pure \texttt{Init}-only Lean~4.36.0 (\texttt{-D warningAsError=true -D warn.sorry=true}); zero Mathlib, \texttt{sorryAx}, \texttt{Classical.choice}, \texttt{native\_decide}, \texttt{grind}; $\ge 6$ failing negative controls. & $20$ files, $186$ theorems, $7/7$ negative controls rejected. Welch, Orthoplex, Levenshtein-2, Farkas KKT, Hoggar $(8,64)$, Zauner $(4,16)$, MUB $(4,20)/(3,12)$, Hesse $(3,9)$, ETF $(3,6)/(4,7)$, $(3,5)/(4,6)$, \textbf{exact $(6,48)$ $\mathbb{Z}[\zeta_{42}]$ AMUB, exact tight $(3,15)$, exact $(4,9)$ Heron, cubic $(4,12)$ resultant}, $7$ BigInt GoS certs ($n \le 24$), $7$ IVT minpoly certs. \\
+\addlinespace[3pt]
+\textbf{Tier 1b}\newline Conditional Lean & Rational piecewise Bernstein positivity in Lean~4.36.0 conditioned explicitly on the classical Koornwinder/Levenshtein positive-definiteness axiom \texttt{PD\_Jacobi\_Poly} ($k \in \{3,\dots,8\}$). & $45$ post-Orthoplex cells certified via degree-$\le 8$ Complex Delsarte--Jacobi LP ($(3,14)\text{--}(3,49)$ and $(4,41)\text{--}(4,49)$); $5$ flagship cells kernel-checked in \texttt{ComplexProjectiveCerts.lean}; all $45$ sharpen live \texttt{GameofSloanes} lower bounds. \\
+\addlinespace[3pt]
+\textbf{Tier 2}\newline KKT / Arb / PSLQ & Clarabel SOCP Farkas KKT ($\mathrm{res} \le 10^{-10}$, $\mathrm{slack} \le 10^{-12}$), 100-dps \texttt{python-flint} Arb intervals, exact BigInt \texttt{verify\_p61}, 3-run perturbation-gated 200-digit PSLQ ($\varepsilon \in \{0, 10^{-4}, 10^{-13}\}$). & $100\%$ of all $178$ open $d=3\text{--}7$ cells swept ($168/178$ KKT-locked, $25/25$ \texttt{P61}, \textbf{43 beats vs.\ merged \texttt{main}}, $7/7$ OpenAI; \textbf{7 strictly beating all 21 open PRs} + $17$ ties); $7$ verified minimal polynomials ($4$ newly isolated: $(3,15)$, $(4,9)$, $(4,12)$, $(7,10)$); zero-drift 16-digit GoS exports. \\
+\addlinespace[3pt]
+\textbf{Tier 3}\newline Numerical \& Pillar III & Zero-header SMEM FP64 \texttt{sm\_89} CUDA NVRTC ($\le 10^{-12}$ grad parity), CPU RRR, and strictly CPU-only ($0$\,B GPU) paired cluster bootstrap ($n_{\text{boot}} = 5{,}000$, $500$ clusters). & $5$ unlocked $d=7$ GoS beats ($(7,16)\text{--}(7,19),(7,25)$, $\mathrm{kkt} \sim 10^{-7}$) strictly excluded from PR pack; honest \texttt{P61} stationary-floor finding; MIMO / Conic-Weighted QST / OMP+BPDN benchmarks ($p = 0.0002$ on all $3$ negative controls). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pillar I: Constructive \texorpdfstring{\texttt{Init}}{Init}-Only Lean 4.36.0 Theory and Degree-8 Delsarte--Jacobi Sharpening}
+
+\subsection{Division-Free Unconditional Bounds and Classical Flagships (Tier 1a)}
+
+To eliminate real-analysis library bloat and floating-point trust gaps, \texttt{lean/ComplexProjective.lean} formalizes Hermitian inner products over Gaussian integer vectors $v \in \mathbb{Z}[i]^d$ (type \texttt{GVec d}) with exact integer squared norms $N(v) = \|v\|_2^2 \in \mathbb{Z}_{\ge 0}$ and squared overlaps $M(u, v) = |\langle u, v \rangle|^2 \in \mathbb{Z}_{\ge 0}$.
+All three classical low-degree universal bounds are proved constructively without division or real numbers:
+
+\begin{theorem}[Unconditional Tier 1a Bounds in \texttt{ComplexProjective.lean}]
+Let $\Phi = \{v_1, \dots, v_n\} \subset \mathbb{Z}[i]^d$ have uniform nonzero squared norm $N_0 > 0$ and maximum off-diagonal squared overlap $T_{\max} = \max_{i < j} |\langle v_i, v_j \rangle|^2$.
+\begin{enumerate}
+  \item \textbf{Welch Bound ($k=1$):} Via the positive semidefinite Hermitian frame operator $H_1 = \sum_{j=1}^n v_j v_j^*$ and Cauchy--Schwarz on $\operatorname{Tr}(H_1) = n N_0$, $(n - d)\, N_0^2 \le d(n - 1)\, T_{\max}$.
+  \item \textbf{Complex Orthoplex Bound ($n > d^2$):} Using the traceless Hermitian embedding $X_j = d\, v_j v_j^* - N_0 I_d$ into $(d^2 - 1)$-dimensional traceless Hermitian matrices, whenever $n > d^2$ some pair $(i, j)$ ($i < j$) satisfies $d\, |\langle v_i, v_j \rangle|^2 \ge N_0^2$, i.e., $\mu^2 \ge 1/d$.
+  \item \textbf{Levenshtein-2 Bound ($k=2$):} Via a division-free Level-2 Hermitian tensor $H_2 = \sum_{j=1}^n (v_j \otimes v_j)(v_j \otimes v_j)^*$ acting on $\operatorname{Sym}^2(\mathbb{C}^d)$ of dimension $D_2 = d(d+1)/2$ (integer structure \texttt{KEntry}), $\bigl(2n - d(d+1)\bigr)\, N_0^4 \le d(d+1)(n - 1)\, T_{\max}^2$.
+  \item \textbf{Farkas KKT Stationarity \& Non-Tightness:} For active pair weights $\lambda_{ij} \ge 0$ ($\sum \lambda_{ij} > 0$) with vanishing weighted horizontal tangent gradient, zero-descent first-order stationarity holds identically; explicit constructions certify $(3,5)$ ($\mu^2 = (7-\sqrt{13})/18$) and $(4,6)$ ($\mu^2 = 3/28$) with strict non-tightness.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Classical Designs, Modular Record Certs, and Axiom Hygiene.}
+In \texttt{lean/ComplexProjectiveCerts.lean}, we certify seven classical complex projective designs unconditionally: Hoggar's $(8, 64)$ SIC-POVM ($\mu^2 = 1/9$) via constructive $3$-qubit Pauli unitarity in \texttt{GVec 8}, Zauner's $(4, 16)$ SIC-POVM ($\mu^2 = 1/5$) in the exact $8$-integer quadratic-Gaussian ring $\mathbb{Z}[\sqrt{5}, \sqrt{\sqrt{5}-1}, i]$ via Weyl--Heisenberg group reduction (reducing $256$ pairs to $1$ norm and $15$ overlaps at default \texttt{maxHeartbeats}), MUBs $(4, 20)$ ($\mu^2 = 1/4$) and $(3, 12)$ ($\mu^2 = 1/3$), Hesse SIC $(3, 9)$ ($\mu^2 = 1/4$), and ETFs $(3, 6)$ ($\mu^2 = 1/5$) and $(4, 7)$ ($\mu^2 = 1/8$).
+Across all \textbf{20 production Lean files and 186 public theorems}, exhaustive \texttt{\#print axioms} inspection confirms zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}, zero \texttt{Lean.trustCompiler}, and zero Mathlib imports.
+Direct \texttt{decide} certificates---including our complete exact proofs of $(3,15)$ and $(4,9)$---depend on the \emph{empty axiom set} \texttt{[]}; linear arithmetic proofs using Lean~4.36.0's \texttt{omega} introduce only \texttt{Quot.sound} via \texttt{Init.Omega}.
+Seven failing negative controls (\texttt{lean/neg/neg\_*.lean})---testing a strict Welch violation, Levenshtein-2 sign flip, Orthoplex $n \le d^2$ guard bypass, non-unit norm cheating, pair tampering, false tightness claim, and positive Bernstein tampering---are all cleanly rejected by the Lean~4.36.0 kernel.
+
+\subsection{Degree-8 Complex Delsarte--Jacobi LP Sharpening (Tier 1b)}
+
+For post-Orthoplex cardinalities $n > d^2$, classical analytic bounds leave substantial slack below the true packing floor.
+In the projective Delsarte linear program~\cite{DelsarteGoethalsSeidel1977,Levenshtein1998}, the zonal spherical polynomials of $\mathbb{CP}^{d-1}$ are the shifted Jacobi polynomials $Q_k^{(d)}(t) = P_k^{(d-2, 0)}(2t - 1) / P_k^{(d-2, 0)}(1)$ evaluated at $t = |\langle u, v \rangle|^2 \in [0, 1]$.
+Any polynomial $f(t) = c_0 + \sum_{k=1}^K c_k Q_k^{(d)}(t)$ satisfying $c_0 > 0$, $c_k \ge 0$ for all $k \ge 1$, $f(t) \le 0$ for all $t \in [0, \tau]$, and $f(1) / c_0 < n$ certifies $\mu(\Phi)^2 > \tau$ universally.
+
+We solve degree-$K \le 8$ instances in \texttt{src/cp\_packing/delsarte\_lp.py} using Clarabel Markov--Luk\'acs SOS-SDP and rationalized HiGHS LP, converting every candidate into an exact rational certificate with non-positive integer piecewise Bernstein coefficients over $[0, \tau]$.
+Across all $92$ post-Orthoplex cells in $d \in \{3,\dots,7\}$, $n \le 49$, we certify \textbf{45 cells}---$36$ cells in $d=3$ ($n = 14\text{--}49$) and $9$ cells in $d=4$ ($n = 41\text{--}49$)---and \textbf{all 45 strictly sharpen} the live \texttt{GameofSloanes} lower-bound table (Table~\ref{tab:delsarte} and Figure~\ref{fig:landscape}).
+Five flagship certificates---$(3, 14)$, $(3, 21)$, $(3, 39)$, $(4, 41)$, and $(4, 49)$---are kernel-checked inside \texttt{ComplexProjectiveCerts.lean} under Tier~1b (\texttt{PD\_Jacobi\_Poly}).
+
+\begin{table}[htbp]
+\centering
+\caption{Selected degree-8 rational Complex Delsarte--Jacobi lower-bound sharpenings (Tier~1b) against live \texttt{GameofSloanes} (\texttt{e43ad02a}) lower-bound tables ($45/45$ certified post-Orthoplex cells strictly improved).}
+\label{tab:delsarte}
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\jdheadrow $(d, n)$ & Analytic Base Bound & Live GoS Table LB & Certified Deg-8 LB & Gain ($\Delta_{\text{LB}}$) & Live GoS Upper $\mu$ \\
+\midrule
+$(3, 39)$ & $0.679744$ (Hamming) & $0.679744$ & $\mathbf{0.750860}$ & $+0.071116$ & $0.775076$ \\
+$(3, 40)$ & $0.683772$ (Hamming) & $0.683772$ & $\mathbf{0.754619}$ & $+0.070847$ & $0.777293$ \\
+$(3, 38)$ & $0.676123$ (Lev-2)   & $0.676123$ & $\mathbf{0.746807}$ & $+0.070683$ & $0.771891$ \\
+$(3, 41)$ & $0.687652$ (Hamming) & $0.687652$ & $\mathbf{0.758103}$ & $+0.070450$ & $0.778488$ \\
+$(3, 42)$ & $0.691393$ (Hamming) & $0.691393$ & $\mathbf{0.761347}$ & $+0.069954$ & $0.778532$ \\
+$(3, 45)$ & $0.701858$ (Hamming) & $0.701858$ & $\mathbf{0.769857}$ & $+0.068000$ & $0.786894$ \\
+$(3, 48)$ & $0.711325$ (Hamming) & $0.711325$ & $\mathbf{0.777277}$ & $+0.065952$ & $0.799335$ \\
+$(4, 49)$ & $0.587770$ (Lev-2)   & $0.587770$ & $\mathbf{0.612044}$ & $+0.024274$ & $0.646329$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pillar II: Zero-Header \texorpdfstring{\texttt{sm\_89}}{sm\_89} CUDA Engine, Exact Algebraic Theorems, and Dual-Baseline Record Audit}
+
+\subsection{Zero-Header Shared-Memory FP64 CUDA Engine and Exact KKT Locking}
+
+We wrote a zero-\texttt{\#include} FP64 kernel (\texttt{cuda/cp\_packing\_sm89.cu}) compiled at runtime via NVRTC~13.0 (\texttt{--gpu-architecture=sm\_89}) and driven through \texttt{nvcuda.dll} (\texttt{src/cp\_packing/cuda\_sm89.py}).
+Each thread block optimizes an independent $d \times n$ complex replica resident in shared memory ($44$\,KiB default, with opt-in $96$\,KiB dynamic SMEM for large $(d, n)$ up to $(8, 49)$), minimizing the log-sum-exp smooth surrogate $F_\beta(Z) = \beta^{-1}\log\sum_{i<j}\exp(\beta|\langle z_i, z_j\rangle|^2)$ via adaptive Riemannian two-loop L-BFGS ($m \in \{1,\dots,5\}$) or Barzilai--Borwein ($m=0$) with exact column-sphere tangent projection.
+Pre-sweep validation (\texttt{scripts/verify\_cuda\_parity.py}) established \textbf{maximum gradient discrepancy $9.615 \times 10^{-13} \le 10^{-12}$} across $(3,5)$, $(4,16)$, $(6,15)$, and $(8,49)$ for $\beta \in \{20, 500, 8000\}$, verified post-wrap ring-buffer L-BFGS parity, and passed perturbation negative controls.
+Candidate basins alternate with CPU-batched Elser RRR projections (\texttt{src/cp\_packing/rrr\_engine.py}) and lock pre-quantization via HiGHS sparse SLP, Clarabel sparse SOCP Farkas dual certification (eliminating simplex cycling on degenerate high-active-set packings), and sparse \texttt{lsqr} Gauss--Newton polishing (\texttt{src/cp\_packing/kkt\_cert.py}) to $\mathrm{kkt\_res} \le 10^{-10}$, $\mathrm{comp\_slack} \le 10^{-12}$.
+
+\subsection{Four Flagship Exact Algebraic Lean 4.36.0 Theorems}
+
+\paragraph{1. Exact $\mathbb{F}_7$ Gauss-Sum 8-Basis $(6, 48)$ AMUB (\texttt{Cert\_Exact\_6x48\_Zeta42.lean}).}
+Blind GPU search on $(6, 48)$ dropped sharply from live \texttt{GameofSloanes} $\mu = 0.46253866$ to $\mu = 0.440958551844$ ($-4.67\%$, $\mathrm{kkt\_res} = 6.46 \times 10^{-18}$).
+Gram-matrix dissection revealed $8$ mutually orthogonal bases in $\mathbb{C}^6$ ($S = 8 I_6$) with one universal MUB basis; rotating it to $I_6$ transforms the other seven into complex Hadamard matrices over exact $42$nd roots of unity indexed by the primitive root $3 \in \mathbb{F}_7^\times$ ($x_r = 3^r \bmod 7$):
+\begin{equation}\label{eq:gauss6x48}
+  \mathcal{B}_\infty = I_6, \qquad
+  (B_t)_{r,c} = \frac{1}{\sqrt{6}}\, \zeta_7^{\,t \cdot 3^r}\, \zeta_6^{\,r c},
+  \quad t \in \mathbb{F}_7,\; r, c \in \{0,\dots,5\}.
+\end{equation}
+For $s \neq t$, $(B_s^* B_t)_{c_1, c_2} = \tfrac{1}{6} G(\chi_{c_2-c_1}, \psi_{t-s})$ is a multiplicative-character Gauss sum over $\mathbb{F}_7^\times$, yielding exact spectrum $\{0, 1/36, 6/36, 7/36\}$ (multiplicities $120, 126, 252, 630$) and exact coherence $\mu = \sqrt{7}/6$.
+This is the $q = 7$ instance of the prime-power $d = q - 1$, $n = q^2 - 1$, $\mu = \sqrt{q}/(q-1)$ AMUB family~\cite{Klappenecker2005,ShparlinskiWinterhof2006}, which was absent from merged \texttt{GameofSloanes} (\texttt{e43ad02a}); \texttt{Cert\_Exact\_6x48\_Zeta42.lean} certifies all $1{,}128$ pairs, exact tightness $S = 8 I_6$, and strict dominance over all six merged \texttt{main} records $(6,43)\text{--}(6,48)$ unconditionally in $\mathbb{Z}[\zeta_6, \zeta_7]$.
+Audit of unmerged pending PRs shows Dec~11 PR~\texttt{\#31} independently submitted $(6,48)$ at $\sqrt{7}/6$ (without formal proof and omitting $(6,44)\text{--}(6,47)$), whereas our exact sub-packings shatter all open PRs on $(6,44)\text{--}(6,47)$ by $-1.11\%$ to $-3.83\%$ (and pending PR~\texttt{\#26} lowers $(6,43)$ to $0.44051387$).
+Add-1 deepest-hole continuation from $(6,48)$ additionally improved $(6,49)$ to $0.46307502$ ($-0.00283$ vs.\ \texttt{main}, $-0.00259$ vs.\ PR~\texttt{\#24}).
+
+\paragraph{2. Zero-Axiom Explicit Tight $(3, 15)$ Coordinate Proof (\texttt{Cert\_Exact\_3x15\_Tight.lean}).}
+Rotating the $3$ mutually orthogonal vectors of the unique tight \texttt{P61} cell $(3, 15)$ to $I_3$ collapses its coherence to the quadratic field $\mathbb{Q}(\sqrt{17})$ itself: $\mu = (1 + \sqrt{17})/8$, $\mu^2 = (9 + \sqrt{17})/32$ (the larger root of $16t^2 - 9t + 1 = 0$), with $a = \sqrt{(7 - \sqrt{17})/16}$ satisfying $2\mu^2 + a^2 = 1$ and unit phase $\zeta = \sqrt{2}\mu + i a$ ($\bar\zeta^2 = \mu(1 - i 2\sqrt{2}a)$).
+All $15$ vectors take the exact closed form
+\begin{equation}\label{eq:exact3x15}
+  I_3 \;\cup\; \bigl\{(a,\; \epsilon_1 \mu,\; \epsilon_2 \mu)\bigr\}
+      \;\cup\; \bigl\{(\epsilon_1 \mu \bar\zeta^2,\; a,\; \epsilon_2 i \mu \bar\zeta)\bigr\}
+      \;\cup\; \bigl\{(\epsilon_1 \mu \bar\zeta^2,\; \epsilon_2 i \mu \bar\zeta,\; a)\bigr\}
+  \qquad (\epsilon_1, \epsilon_2 \in \{\pm 1\}).
+\end{equation}
+Scaling by $64$ embeds all $15$ vectors with integer coefficients into the $16$-integer ring $\mathbb{Z}[\sqrt{17}, \sqrt{2}, \sqrt{7-\sqrt{17}}, i]$; \texttt{Cert\_Exact\_3x15\_Tight.lean} proves uniform norm $4096$, exact $4$-value spectrum $\{0, a^4, a^2, \mu^2\}$ (multiplicities $3, 24, 12, 66$), exact tightness $S = 5 I_3$, and $16(\mu^2)^2 - 9\mu^2 + 1 = 0$ with the \textbf{empty axiom set \texttt{[]}}.
+
+\paragraph{3. Zero-Axiom Closed-Form $(4, 9)$ Existence Proof (\texttt{Cert\_Exact\_4x9\_Algebraic.lean}).}
+Eigenbasis dissection of our newly isolated $(4, 9)$ winner ($5t^2 - 7t + 1 = 0$, $t = (7 - \sqrt{29})/10$) reveals a $\mathbb{Z}_3 \times \mathbb{Z}_2$ $6$-orbit $(c_0, \pm c_1\omega^k, \pm c_2, \pm c_3\omega^{2k})$ plus a $\mathbb{Z}_3$ $3$-orbit $(0, d_1 e^{i\phi_1}\omega^k, 1/\sqrt{3}, d_3 e^{i\phi_3}\omega^{2k})$ ($\omega = e^{2\pi i/3}$) with exact $\mathbb{Q}(\sqrt{29})$ parameters $c_0^2 = (\sqrt{29}-1)/14$, $c_2^2 = (15-\sqrt{29})/42$, $c_1^2 + c_3^2 = (15-\sqrt{29})/21$, $(c_1^2 - c_3^2)^2 = 4(134 - 22\sqrt{29})/735$, $d_1^2 + d_3^2 = 2/3$, and $(d_1^2 - d_3^2)^2 = 4t/3$.
+Crucially, $(c_1^2 - c_3^2)^2 (d_1^2 - d_3^2)^2 = \bigl(4(4\sqrt{29} - 18)/105\bigr)^2$ is an exact square in $\mathbb{Q}(\sqrt{29})$, forcing $|A|^2 + |B|^2 + |C|^2 = t$ identically ($A = c_1 d_1 e^{i\phi_1}$, $B = c_2/\sqrt{3}$, $C = c_3 d_3 e^{i\phi_3}$), while the Heron triangle discriminant for the $\mathbb{Z}_3$-cancellation triangle $B A + B \bar C + \bar A C = 0$ evaluates purely inside $\mathbb{Q}(\sqrt{29})$ to $H = (-18{,}194{,}499 + 3{,}386{,}587\sqrt{29})/2{,}187{,}911{,}250 > 0$.
+\texttt{Cert\_Exact\_4x9\_Algebraic.lean} proves all norm, overlap, exact-square, and strict Heron positivity identities with the \textbf{empty axiom set \texttt{[]}}, unconditionally certifying exact existence at $\mu^2 = (7 - \sqrt{29})/10$.
+
+\paragraph{4. Exact Equiangular Cubic $(4, 12)$ Resultant (\texttt{Cert\_Exact\_4x12\_Cubic.lean}).}
+Our $(4, 12)$ winner is a \textbf{strictly equiangular} ($66/66$ equal overlaps) non-tight frame whose frame operator $S$ has eigenvalues $\bigl(\lambda, \frac{12-\lambda}{3}, \frac{12-\lambda}{3}, \frac{12-\lambda}{3}\bigr)$ with $3\lambda^3 - 11\lambda^2 + 6\lambda - 9 = 0$, linking to $\mu^2$ via the exact frame-potential map $99 \mu^2 = \lambda^2 - 6\lambda + 27$.
+\texttt{Cert\_Exact\_4x12\_Cubic.lean} proves the universal integer polynomial resultant
+\begin{equation}
+  99^3\!\left(81 T^3 - 56 T^2 + 13 T - 1\right)\Big|_{T = \frac{L^2 - 6L + 27}{99}}
+  \;=\; 9\,(3L^3 - 11L^2 + 6L - 9)(3L^3 - 43L^2 + 198L - 279),
+\end{equation}
+pairs it with dual $10^{-20}$ rational IVT root isolation for both $\lambda$ and $\mu^2$, and certifies our $10^8$-grid BigInt witness across all $66$ pairs.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0, font=\sffamily\footnotesize]
+  % --- Panel A: d=3 Delsarte deg-8 LB sharpening ---
+  \begin{scope}[xshift=0cm]
+    \draw[GRBorder, fill=GRMist, rounded corners=2pt] (-0.15,-0.55) rectangle (7.45,4.15);
+    \node[anchor=west, font=\sffamily\bfseries\footnotesize, color=GRInk] at (0.05,3.88) {(a) $d=3$: Deg-8 Delsarte LB vs.\ Live GoS ($n=14\text{--}49$)};
+    \draw[GRSlate, ->, >=stealth] (0.75,0.30) -- (7.12,0.30) node[right, font=\sffamily\footnotesize] {$n$};
+    \draw[GRSlate, ->, >=stealth] (0.75,0.30) -- (0.75,3.55) node[left, font=\sffamily\footnotesize] {$\mu$};
+    \foreach \n/\xn in {15/0.93, 25/2.75, 35/4.56, 45/6.37} {
+      \draw[GRBorder] (\xn,0.30) -- (\xn,3.45);
+      \node[below, color=GRSlate, font=\sffamily\footnotesize] at (\xn,0.28) {\n};
+    }
+    \foreach \y/\yl in {0.60/0.825, 0.70/1.875, 0.80/2.925} {
+      \draw[GRBorder] (0.75,\yl) -- (7.10,\yl);
+      \node[left, color=GRSlate, font=\sffamily\footnotesize] at (0.72,\yl) {\y};
+    }
+    \fill[GRBlueSoft, opacity=0.85]
+      (0.75,0.825) -- (2.02,1.16) -- (3.65,1.43) -- (4.92,1.62) -- (5.29,1.66) -- (6.37,1.89) -- (7.10,2.03)
+      -- (7.10,2.72) -- (6.37,2.61) -- (5.29,2.41) -- (4.92,2.32) -- (3.65,1.90) -- (2.02,1.35) -- (0.75,0.89) -- cycle;
+    \draw[GRInk, thick]
+      (0.75,1.02) -- (2.02,1.76) -- (3.65,2.24) -- (4.92,2.57) -- (5.29,2.66) -- (6.37,2.79) -- (7.10,2.95);
+    \draw[GRBlue, very thick]
+      (0.75,0.89) -- (2.02,1.35) -- (3.65,1.90) -- (4.92,2.32) -- (5.29,2.41) -- (6.37,2.61) -- (7.10,2.72);
+    \draw[GRSlate, dashed, thick]
+      (0.75,0.825) -- (2.02,1.16) -- (3.65,1.43) -- (4.92,1.62) -- (5.29,1.66) -- (6.37,1.89) -- (7.10,2.03);
+    \draw[GRRed, thick, <->, >=stealth] (5.29,1.66) -- (5.29,2.41);
+    \node[anchor=west, color=GRRed, font=\sffamily\footnotesize\bfseries, fill=white, inner sep=1.2pt] at (5.38,2.02) {$+0.0711$};
+    \draw[GRInk, thick] (0.95,3.25) -- (1.35,3.25) node[right, color=GRInk, font=\sffamily\footnotesize] {Upper $\mu$};
+    \draw[GRBlue, very thick] (2.95,3.25) -- (3.35,3.25) node[right, color=GRBlue, font=\sffamily\footnotesize] {Deg-8 LB};
+    \draw[GRSlate, dashed, thick] (5.05,3.25) -- (5.45,3.25) node[right, color=GRSlate, font=\sffamily\footnotesize] {GoS LB};
+  \end{scope}
+
+  % --- Panel B: d=6 Gauss-Sum shelf shattering (6,43)..(6,48) ---
+  \begin{scope}[xshift=7.85cm]
+    \draw[GRBorder, fill=GRMist, rounded corners=2pt] (-0.15,-0.55) rectangle (7.45,4.15);
+    \node[anchor=west, font=\sffamily\bfseries\footnotesize, color=GRInk] at (0.05,3.88) {(b) $d=6$: Gauss-Sum Shelf $\sqrt{7}/6$ ($n=39\text{--}49$)};
+    \draw[GRSlate, ->, >=stealth] (0.85,0.30) -- (7.12,0.30) node[right, font=\sffamily\footnotesize] {$n$};
+    \draw[GRSlate, ->, >=stealth] (0.85,0.30) -- (0.85,3.55) node[left, font=\sffamily\footnotesize] {$\mu$};
+    \foreach \n/\xn in {39/0.85, 41/2.09, 43/3.33, 45/4.57, 47/5.81, 49/7.05} {
+      \draw[GRBorder] (\xn,0.30) -- (\xn,3.45);
+      \node[below, color=GRSlate, font=\sffamily\footnotesize] at (\xn,0.28) {\n};
+    }
+    \foreach \y/\yl in {0.42/0.30, 0.44/1.56, 0.46/2.82} {
+      \draw[GRBorder] (0.85,\yl) -- (7.05,\yl);
+      \node[left, color=GRSlate, font=\sffamily\footnotesize] at (0.82,\yl) {\y};
+    }
+    \draw[GRSlate, dashed, thick]
+      (0.85,0.473) -- (1.47,0.622) -- (2.09,0.965) -- (2.71,1.162) -- (3.33,1.680) -- (3.95,1.965) -- (4.57,2.273) -- (5.19,2.543) -- (5.81,2.773) -- (6.43,2.980) -- (7.05,3.192);
+    \foreach \pt in {(0.85,0.473),(1.47,0.622),(2.09,0.965),(2.71,1.162),(3.33,1.680),(3.95,1.965),(4.57,2.273),(5.19,2.543),(5.81,2.773),(6.43,2.980),(7.05,3.192)} {
+      \fill[GRSlate] \pt circle (1.5pt);
+    }
+    \draw[GRGreen, very thick]
+      (0.85,0.437) -- (1.47,0.586) -- (2.09,0.913) -- (2.71,1.117) -- (3.33,1.620) -- (3.95,1.620) -- (4.57,1.620) -- (5.19,1.620) -- (5.81,1.620) -- (6.43,1.620) -- (7.05,3.014);
+    \foreach \pt in {(0.85,0.437),(1.47,0.586),(2.09,0.913),(2.71,1.117),(3.33,1.620),(3.95,1.620),(4.57,1.620),(5.19,1.620),(5.81,1.620),(6.43,1.620),(7.05,3.014)} {
+      \fill[GRGreen] \pt circle (1.9pt);
+    }
+    \draw[GRRed, thick, <->, >=stealth] (6.43,1.65) -- (6.43,2.95);
+    \node[anchor=east, color=GRRed, font=\sffamily\footnotesize\bfseries, fill=white, inner sep=1.2pt] at (6.33,2.30) {$-4.67\%$};
+    \node[anchor=north, color=GRGreen, font=\sffamily\footnotesize\bfseries] at (4.90,1.50) {Exact $\mathbb{Z}[\zeta_{42}]$: $\sqrt{7}/6$};
+    \draw[GRSlate, dashed, thick] (1.05,3.25) -- (1.45,3.25) node[right, color=GRSlate, font=\sffamily\footnotesize] {Live GoS};
+    \draw[GRGreen, very thick] (3.35,3.25) -- (3.75,3.25) node[right, color=GRGreen, font=\sffamily\footnotesize] {This Work (KKT)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Frontier advances across lower and upper bounds. (a)~Degree-8 rational Complex Delsarte--Jacobi LP certifies $45$ post-Orthoplex cells, lifting the $d=3$ lower bound by up to $+0.0711$ on $(3,39)$. (b)~In $d=6$, every cell $n=39\text{--}49$ improves live \texttt{GameofSloanes}; the Lean-certified $\mathbb{F}_7$ Gauss-sum shelf $\mu = \sqrt{7}/6$ shatters $(6,43)\text{--}(6,48)$ by up to $-0.02158$ ($-4.67\%$).}
+\label{fig:landscape}
+\end{figure}
+
+\subsection{Dual-Baseline \texorpdfstring{$d=3\text{--}7$}{d=3--7} Record Ledger, 200-Digit PSLQ Polynomials, and Honest \texorpdfstring{\texttt{P61}}{P61} Plateau}
+
+Combining Phase~1 ($80$ cells) and Wave~2 ($98$ remaining open cells), we achieved \textbf{100\% exhaustive coverage of all 178 open cells in $d \in \{3,\dots,7\}$, $n \le 49$} ($168/178$ KKT-locked, including $25/25$ \texttt{P61} cells).
+Enforcing a strict KKT-locked gate ($\mathrm{kkt\_res} \le 10^{-10}$, $\mathrm{comp\_slack} \le 10^{-12}$, 100-dps Arb enclosure, zero-drift 16-digit export beat $\ge 10^{-8}$), \textbf{43 live merged \texttt{GameofSloanes} (\texttt{e43ad02a}) records} are strictly improved (archived in \texttt{artifacts/frontier/gos\_records/}), including \textbf{7/7 (100\%) of all OpenAI (\texttt{*\_oai.txt}) baselines} ($(5,47)$, $(5,49)$, $(6,40)$, $(6,41)$, $(6,42)$, $(6,44)$, $(7,29)$).
+Because upstream \texttt{main} has remained unmerged since April~28, 2026 with $21$ open May--Dec 2026 PRs (\texttt{\#11}--\texttt{\#31}, $70$ cells; audited in \texttt{gameofsloanes\_open\_prs\_snapshot\_2026-12-15.json}), we evaluate all $43$ merged-\texttt{main} beats against every pending PR: \textbf{7 strictly beat all 21 pending PRs} (Table~\ref{tab:gos_records}, staged in \texttt{SubmittedPackings/*\_jde.txt}), \textbf{17 tie} the strongest open PR within $10^{-8}$ (including $(6,48)$ tying PR~\texttt{\#31} at $\sqrt{7}/6$ and $16$ exact KKT matches with PRs~\texttt{\#14}, \texttt{\#18}, \texttt{\#20}, \texttt{\#24}), and $19$ are superseded by PRs~\texttt{\#17}--\texttt{\#30}.
+Five unlocked $d=7$ numerical beats ($(7,16)\text{--}(7,19),(7,25)$, $\mathrm{kkt\_res} \in [6.7\times 10^{-8}, 3.5\times 10^{-7}]$) stay excluded from the PR pack as Tier~3.
+All $7$ broken merged-\texttt{main} records with $n \le 24$ carry exact $10^8$-grid BigInt Lean certificates (\texttt{Cert\_GoS\_*.lean}).
+Table~\ref{tab:pslq} lists all $7$ perturbation-verified 200-digit Arb/PSLQ minimal polynomials, including a fourth newly isolated quartic on equiangular ($45/45$) $(7, 10)$: $3481 t^4 - 3036 t^3 + 622 t^2 - 44 t + 1 = 0$ (res.\ $1.29 \times 10^{-206}$).
+
+\begin{table}[htbp]
+\centering
+\caption{All 7 strictly KKT-locked \texttt{GameofSloanes} records beating \emph{both} merged \texttt{main} (\texttt{e43ad02a}) and all 21 pending May--Dec 2026 open PRs (\texttt{\#11}--\texttt{\#31}), staged in \texttt{SubmittedPackings/*\_jde.txt}. Full 43-record dual-baseline ledger (7 strict beats, 17 KKT ties, 19 superseded by pending PRs) in \texttt{artifacts/submissions/game\_of\_sloanes\_pr\_pack/PR\_SUMMARY.md}.}
+\label{tab:gos_records}
+\footnotesize
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\jdheadrow $(d, n)$ & Merged \texttt{main} $\mu$ & Best Open PR $\mu$ (\texttt{\#}) & New $\mu$ (16-dig) & $\Delta\mu$ vs.\ \texttt{main} & $\Delta\mu$ vs.\ PR & Tier / Cert \\
+\midrule
+$(6,47)$ & $0.45924802$ & $0.45853135$ (\texttt{\#24}) & $\mathbf{0.44095855}$ & $-1.83\text{e-}2$ & $-1.76\text{e-}2$ ($-3.83\%$) & 1a · $\mathbb{Z}[\zeta_{42}]$ \\
+$(6,46)$ & $0.45560317$ & $0.45541044$ (\texttt{\#20}) & $\mathbf{0.44095855}$ & $-1.46\text{e-}2$ & $-1.45\text{e-}2$ ($-3.17\%$) & 1a · $\mathbb{Z}[\zeta_{42}]$ \\
+$(6,45)$ & $0.45132430$ & $0.45112661$ (\texttt{\#17}) & $\mathbf{0.44095855}$ & $-1.04\text{e-}2$ & $-1.02\text{e-}2$ ($-2.25\%$) & 1a · $\mathbb{Z}[\zeta_{42}]$ \\
+$(6,44)$ & $0.44643020$ & $0.44589711$ (\texttt{\#17}) & $\mathbf{0.44095855}$ & $-5.47\text{e-}3$ & $-4.94\text{e-}3$ ($-1.11\%$) & 1a · $\mathbb{Z}[\zeta_{42}]$ \\
+$(6,49)$ & $0.46590261$ & $0.46566441$ (\texttt{\#24}) & $\mathbf{0.46307502}$ & $-2.83\text{e-}3$ & $-2.59\text{e-}3$ ($-0.56\%$) & 2 · KKT $10^{-12}$ \\
+$(7,21)$ & $0.31729487$ & $0.31720049$ (\texttt{\#24}) & $\mathbf{0.31713408}$ & $-1.61\text{e-}4$ & $-6.64\text{e-}5$ ($-0.02\%$) & 1a · \texttt{GoS\_7x21} \\
+$(4,49)$ & $0.64632850$ & $0.64631951$ (\texttt{\#19}) & $\mathbf{0.64631933}$ & $-9.17\text{e-}6$ & $-1.83\text{e-}7$ & 2 · KKT $10^{-13}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{All 7 perturbation-verified 200-digit Arb/PSLQ minimal polynomials $P(\mu^2) = 0$ ($\varepsilon \in \{0, 10^{-4}, 10^{-13}\}$ invariance + Lean~4.36.0 $10^{-20}$ IVT root isolation; first 3 upgraded to exact Tier~1a algebraic Lean theorems).}
+\label{tab:pslq}
+\footnotesize
+\begin{tabular}{@{}cllll@{}}
+\toprule
+\jdheadrow $(d, n)$ & Minimal Polynomial $P(t) = 0$ ($t = \mu^2$) & Exact Form / 12-Digit $\mu$ & 200-Digit Res. & Status / Tier 1a Cert \\
+\midrule
+$(3, 15)$ & $16t^2 - 9t + 1 = 0$                           & $\mu = (1 + \sqrt{17})/8$, $0.640388203202$ & $2.84 \times 10^{-198}$ & \textbf{New} · \texttt{Exact\_3x15} (\texttt{[]}) \\
+$(4, 9)$  & $5t^2 - 7t + 1 = 0$                            & $\mu^2 = (7 - \sqrt{29})/10$, $0.401850120426$ & $2.25 \times 10^{-204}$ & \textbf{New} · \texttt{Exact\_4x9} (\texttt{[]}) \\
+$(4, 12)$ & $81t^3 - 56t^2 + 13t - 1 = 0$                  & Equiangular cubic, $0.427742319978$            & $2.21 \times 10^{-206}$ & \textbf{New} · \texttt{Exact\_4x12} \\
+$(7, 10)$ & $3481t^4 - 3036t^3 + 622t^2 - 44t + 1 = 0$     & Equiangular quartic, $0.221572448328$          & $1.29 \times 10^{-206}$ & \textbf{New} · \texttt{MinPoly\_7x10} \\
+$(3, 5)$  & $9t^2 - 7t + 1 = 0$                            & $\mu^2 = (7 - \sqrt{13})/18$, $0.434258545911$ & $2.24 \times 10^{-206}$ & Confirmed · \texttt{ComplexProj.} \\
+$(4, 6)$  & $28t - 3 = 0$                                  & $\mu^2 = 3/28$, $0.327326835354$               & $5.01 \times 10^{-196}$ & Confirmed · \texttt{ComplexProj.} \\
+$(3, 8)$  & $4t - 1 = 0$                                   & $\mu^2 = 1/4$, $0.500000000000$                & $0.0$                   & Confirmed · \texttt{MinPoly\_3x8} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{jdcallout}{Honest Finding on MinMax Arena \texttt{P61} (Continuous Plateau vs.\ 9-Decimal Grid)}
+Our zero-drift BigInt audit verified all $25/25$ live \texttt{P61} baselines ($1/25$ tight: $(3, 15)$; $24/25$ non-tight; $25/25$ genuinely complex).
+Multi-wave CUDA, RRR, and Farkas KKT-locking confirm that all $25$ live \texttt{P61} baselines already sit within $0$ to $6.06 \times 10^{-12}$ of the continuous KKT stationary floor; generic $10^9$ integer-grid rounding introduces $\sim 10^{-10}$ quantization jitter that exceeds this margin, yielding $0$ strict \texttt{scoreStored} beats (staged honestly as an empty dry-run \texttt{minmax\_p61\_packet.json}).
+Further \texttt{P61} improvements on these $25$ cells require Diophantine lattice-basis alignment to the $10^9$ grid rather than continuous packing descent.
+\end{jdcallout}
+
+\section{Pillar III: Strictly CPU-Only Physical Application Benchmarks}
+
+All three physical benchmarks executed strictly CPU-only (\texttt{CUDA\_VISIBLE\_DEVICES='-1'}, $0$\,B GPU VRAM, pinned single-thread BLAS, $128.6$\,s wall time, refreshed after Wave~2 improved $(3, 32)$ and KKT-locked $(4, 32)$) using paired cluster bootstrapping ($n_{\text{boot}} = 5{,}000$ over $500$ independent trial clusters) and mandatory degenerate-cone ($\varepsilon = 10^{-2}$) negative controls.
+Every negative control degraded its primary metric with \textbf{two-sided $p = 0.0002 < 0.001$}.
+
+\subsection{Non-Coherent MIMO and Grassmannian Beamforming}
+
+We evaluate exact Rayleigh GLRT and Rician ($K = 4$, $\rho = 0.5$) non-coherent symbol error rates (SER) at $N_r \in \{1, 2\}$ across $(3, 8)$, $(3, 16)$, $(4, 8)$, $(4, 16)$, $(5, 16)$, $(6, 16)$, and $(4, 32)$, comparing KKT-locked $\mathbb{CP}^{d-1}$ codebooks (\texttt{cp\_opt}) against DFT subspaces (\texttt{dft}), real $\mathrm{Gr}(1, d)$ packings (\texttt{gr1\_real}), Haar random codebooks (\texttt{haar}), and degenerate cones (\texttt{deg\_cone}).
+At moderate and high SNR, minimax coherence strictly governs pairwise error probabilities: on $(3, 16)$ Rician $N_r = 2$ at $20$\,dB, \texttt{cp\_opt} achieves $\mathrm{SER} = 0.0085$ vs.\ \texttt{dft} $0.0126$ ($p = 0.0002$), \texttt{gr1\_real} $0.0139$ ($p = 0.0002$), \texttt{haar} $0.0172$, and \texttt{deg\_cone} $0.9268$ ($p = 0.0002$).
+On $(4, 32)$ Rayleigh $N_r = 1$ at $20$\,dB, \texttt{cp\_opt} reaches $0.0615$ vs.\ \texttt{dft} $0.0664$ ($p = 0.0122$) and \texttt{gr1\_real} $0.0766$ ($p = 0.0002$), and on Rician $N_r = 2$ at $20$\,dB reaches $0.0101$ vs.\ \texttt{dft} $0.0118$ ($p = 0.0480$).
+
+\subsection{Physical Finite-Shot Quantum State Tomography (Whitening Banned)}
+
+For a non-tight frame $\Phi$ to define a physically valid quantum measurement (POVM $\{E_j \succeq 0\}$, $\sum E_j = I_d$), unphysical frame-whitening ($S^{-1/2} \Phi$) is strictly prohibited.
+Instead, we solve a Conic-Weighted LP ($\sum_j w_j \varphi_j \varphi_j^* = I_d$, $w_j \ge 0$) when feasible (zero wasted shots), falling back to physically valid no-click completion ($E_0 = I_d - \lambda_{\max}(S)^{-1} S$) otherwise, and perform projected maximum-likelihood density-matrix reconstruction across pure and mixed states (purities $1.00, 0.85, 0.65, 0.45$; $N \in \{10^3, 10^4\}$ shots; completeness error $\le 2.58 \times 10^{-16}$).
+
+Figure~\ref{fig:pillar3}(a) and Table~\ref{tab:pillar3} expose a sharp dimension-dependent phase reversal:
+\begin{itemize}
+  \item \textbf{Overcomplete $d = 3$ Advantage:} Conic-Weighted KKT-locked packings $(3, 16)$, $(3, 24)$, and $(3, 32)$ achieve $0.0\%$ wasted shots and monotonically reduce finite-shot infidelity \emph{below} exact 2-designs. At $N = 10^4$, purity $0.85$, $(3, 32)$ attains infidelity $0.0017$ vs.\ 4-MUB $0.0028$ ($-39\%$) and Hesse SIC $0.0040$ ($-58\%$), while Haar random wastes $29\%$ of shots at $n=9$ and \texttt{deg\_cone} wastes $65\text{--}75\%$ ($0.4446$, $p = 0.0002$).
+  \item \textbf{Post-Gerzon $d = 4$ Reversal:} While $(4, 24)$ matches 5-MUB ($0.0080$ vs.\ $0.0080$) and beats Zauner SIC ($0.0109$) and Haar ($0.1220$, $44\%$ wasted shots), at $(4, 32)$ non-tight conic-weight imbalance yields infidelity $0.0206$ vs.\ 5-MUB $0.0079$ ($2.6\times$ worse) and Zauner SIC $0.0114$. Thus minimizing worst-case coherence $\mu$ does not universally dominate 2-design isotropy once conic weights become non-uniform.
+\end{itemize}
+
+\subsection{Complex \texorpdfstring{$k$}{k}-Sparse Recovery (OMP and Clarabel BPDN)}
+
+Evaluating Orthogonal Matching Pursuit (OMP) and Clarabel SOCP Basis Pursuit Denoising (BPDN) at $20$\,dB SNR across eight overcomplete dictionaries ($(4, 12)$ through $(6, 32)$, $k \in \{1, 2, 3\}$) cleanly separates greedy worst-case behavior from convex average-case behavior (Figure~\ref{fig:pillar3}(b)):
+inside the Welch guarantee $k < (1 + 1/\mu)/2$ ($k=1$), all well-conditioned dictionaries exceed $99.2\%$ exact support recovery while \texttt{deg\_cone} collapses to $5.0\text{--}10.8\%$ ($p = 0.0002$).
+At $k = 2, 3$, greedy OMP responds strongly to worst-case coherence reductions: on $(4, 24)$ ($k=2$), \texttt{cp\_opt} ($\mu = 0.5570$) reaches $53.2\%$ vs.\ \texttt{dft} $35.8\%$ ($+17.4$\,pp); on $(6, 24)$ ($k=3$), \texttt{cp\_opt} reaches $66.0\%$ vs.\ \texttt{dft} $51.6\%$ ($+14.4$\,pp) and \texttt{haar} $29.2\%$; and on $(6, 32)$ ($k=2$), \texttt{cp\_opt} reaches $92.2\%$ vs.\ \texttt{dft} $90.4\%$ and \texttt{haar} $73.8\%$.
+By contrast, average-case $\ell_1$ BPDN beyond the Welch threshold depends on the full Gram-matrix spectrum rather than $\mu$ alone: on $(4, 24)$ ($k=2$), real $\mathrm{Gr}(1, 4)$ achieves $56.0\%$ BPDN recovery vs.\ \texttt{cp\_opt} $46.0\%$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0, font=\sffamily\footnotesize]
+  % --- Panel A: Physical Conic-Weighted QST ($N=10^4$, purity 0.85); y scale: 0..0.025 -> [0.45, 3.15] (scale 108) ---
+  \begin{scope}[xshift=0cm]
+    \draw[GRBorder, fill=GRMist, rounded corners=2pt] (-0.15,-0.55) rectangle (7.45,4.15);
+    \node[anchor=west, font=\sffamily\bfseries\footnotesize, color=GRInk] at (0.05,3.88) {(a) Physical QST Infidelity ($N=10^4$, purity $0.85$)};
+    \draw[GRSlate, ->, >=stealth] (0.85,0.45) -- (7.20,0.45);
+    \draw[GRSlate, ->, >=stealth] (0.85,0.45) -- (0.85,3.30);
+    \foreach \v/\yl in {0.000/0.45, 0.005/0.99, 0.010/1.53, 0.015/2.07, 0.020/2.61, 0.025/3.15} {
+      \draw[GRBorder] (0.85,\yl) -- (7.10,\yl);
+      \node[left, color=GRSlate, font=\sffamily\footnotesize] at (0.82,\yl) {\v};
+    }
+    % Bars: height = val * 108
+    \foreach \lbl/\xc/\hopt/\hmub/\hsic in {
+      {(3,9)}/1.35/0.486/0.302/0.486,
+      {(3,16)}/2.35/0.302/0.292/0.475,
+      {(3,32)}/3.35/0.184/0.302/0.432,
+      {(4,16)}/4.45/1.199/0.875/1.199,
+      {(4,24)}/5.45/0.864/0.864/1.177,
+      {(4,32)}/6.45/2.225/0.853/1.231
+    } {
+      \fill[GRBlue]   (\xc-0.27, 0.45) rectangle (\xc-0.09, 0.45+\hopt);
+      \fill[GRGreen]  (\xc-0.08, 0.45) rectangle (\xc+0.10, 0.45+\hmub);
+      \fill[AnthroClay] (\xc+0.11, 0.45) rectangle (\xc+0.29, 0.45+\hsic);
+      \node[below, color=GRInk, font=\sffamily\footnotesize] at (\xc,0.42) {\lbl};
+    }
+    \draw[GRMuted, dashed] (3.90,0.45) -- (3.90,3.15);
+    \node[color=GRGreen, font=\sffamily\footnotesize\bfseries] at (2.35,2.78) {$d=3$: beats 2-designs};
+    \node[color=AnthroClay, font=\sffamily\footnotesize\bfseries] at (5.50,2.92) {$d=4$: $(4,32)$ reversal};
+    \fill[GRBlue] (1.00,3.42) rectangle (1.22,3.56); \node[right, font=\sffamily\footnotesize] at (1.24,3.49) {CP-opt};
+    \fill[GRGreen] (2.65,3.42) rectangle (2.87,3.56); \node[right, font=\sffamily\footnotesize] at (2.89,3.49) {MUB};
+    \fill[AnthroClay] (4.05,3.42) rectangle (4.27,3.56); \node[right, font=\sffamily\footnotesize] at (4.29,3.49) {SIC};
+  \end{scope}
+
+  % --- Panel B: Sparse Recovery OMP ($20$ dB) ---
+  \begin{scope}[xshift=7.85cm]
+    \draw[GRBorder, fill=GRMist, rounded corners=2pt] (-0.15,-0.55) rectangle (7.45,4.15);
+    \node[anchor=west, font=\sffamily\bfseries\footnotesize, color=GRInk] at (0.05,3.88) {(b) Sparse Recovery Exact Support ($20$\,dB, $k=2,3$)};
+    \draw[GRSlate, ->, >=stealth] (0.85,0.45) -- (7.20,0.45);
+    \draw[GRSlate, ->, >=stealth] (0.85,0.45) -- (0.85,3.30);
+    \foreach \v/\yl in {0.0/0.45, 0.25/1.125, 0.50/1.80, 0.75/2.475, 1.00/3.15} {
+      \draw[GRBorder] (0.85,\yl) -- (7.10,\yl);
+      \node[left, color=GRSlate, font=\sffamily\footnotesize] at (0.82,\yl) {\v};
+    }
+    % Bars: height = rate * 2.70
+    \foreach \lbl/\xc/\hopt/\hdft/\hhaar in {
+      {(4,24) $k2$}/1.55/1.436/0.967/0.799,
+      {(5,24) $k2$}/2.85/2.349/2.192/1.615,
+      {(5,24) $k3$}/4.15/0.761/0.508/0.281,
+      {(6,24) $k3$}/5.45/1.782/1.393/0.788,
+      {(6,32) $k2$}/6.65/2.489/2.441/1.993
+    } {
+      \fill[GRBlue]  (\xc-0.30, 0.45) rectangle (\xc-0.11, 0.45+\hopt);
+      \fill[GRSlate] (\xc-0.09, 0.45) rectangle (\xc+0.10, 0.45+\hdft);
+      \fill[GRYellow] (\xc+0.12, 0.45) rectangle (\xc+0.31, 0.45+\hhaar);
+      \node[below, color=GRInk, font=\sffamily\footnotesize] at (\xc,0.42) {\lbl};
+    }
+    \fill[GRBlue] (1.00,3.42) rectangle (1.22,3.56); \node[right, font=\sffamily\footnotesize] at (1.24,3.49) {CP-opt (OMP)};
+    \fill[GRSlate] (3.35,3.42) rectangle (3.57,3.56); \node[right, font=\sffamily\footnotesize] at (3.59,3.49) {DFT};
+    \fill[GRYellow] (4.70,3.42) rectangle (4.92,3.56); \node[right, font=\sffamily\footnotesize] at (4.94,3.49) {Haar};
+  \end{scope}
+\end{tikzpicture}
+\caption{Strictly CPU-only ($0$\,B GPU) Pillar III empirical phase behavior ($n_{\text{boot}}=5{,}000$, $500$ clusters). (a)~Conic-Weighted QST achieves $0.0\%$ wasted shots, beating 2-designs in $d=3$ ($n=16, 32$) but reversing sharply at $(4, 32)$ ($0.0206$ vs.\ $0.0079$) due to non-tight conic-weight imbalance. (b)~In OMP sparse recovery ($20$\,dB), low-coherence \texttt{cp\_opt} dictionaries outperform DFT and Haar baselines across high-coherence regimes.}
+\label{fig:pillar3}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of strictly CPU-only ($0$\,B GPU) Pillar III physical benchmarks ($500$ clusters, $n_{\text{boot}}=5{,}000$). All three degenerate-cone negative controls pass with two-sided $p = 0.0002 < 0.001$.}
+\label{tab:pillar3}
+\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\jdheadrow \textbf{Pillar / Regime} & \textbf{Cell} & \textbf{CP-opt} & \textbf{Primary Baseline} & \textbf{Haar Random} & \textbf{Deg.\ Cone ($p$)} \\
+\midrule
+MIMO Rician $N_r=2$, $20$\,dB (SER$\downarrow$) & $(3, 16)$ & $\mathbf{0.0085}$ & $0.0126$ (DFT) & $0.0172$ & $0.9268$ ($0.0002$) \\
+MIMO Rayleigh $N_r=1$, $20$\,dB (SER$\downarrow$) & $(4, 32)$ & $\mathbf{0.0615}$ & $0.0664$ (DFT) & $0.0736$ & $0.9656$ ($0.0002$) \\
+QST $N=10^4$, pur.\ $0.85$ (Infid.$\downarrow$) & $(3, 32)$ & $\mathbf{0.0017}$ & $0.0028$ (MUB) & $0.0086$ & $0.4446$ ($0.0002$) \\
+QST $N=10^4$, pur.\ $0.85$ (Infid.$\downarrow$) & $(4, 32)$ & $0.0206$ & $\mathbf{0.0079}$ (MUB) & $0.0442$ & $0.5931$ ($0.0002$) \\
+Sparse OMP, $k=2$, $20$\,dB (Exact$\uparrow$) & $(4, 24)$ & $\mathbf{0.532}$ & $0.358$ (DFT) & $0.296$ & $0.004$ ($0.0002$) \\
+Sparse OMP, $k=3$, $20$\,dB (Exact$\uparrow$) & $(6, 24)$ & $\mathbf{0.660}$ & $0.516$ (DFT) & $0.292$ & $0.002$ ($0.0002$) \\
+Sparse BPDN, $k=2$, $20$\,dB (Exact$\uparrow$) & $(4, 24)$ & $0.460$ & $\mathbf{0.560}$ (Real $\mathrm{Gr}$) & $0.468$ & $0.004$ ($0.0002$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducibility, Staging, and Governance Disclosures}
+
+Every result reported in this monograph is mechanically audited by running \texttt{uv run --no-sync python verify\_all.py} on CPU (\texttt{CUDA\_VISIBLE\_DEVICES='-1'}), which checks all $20$ Lean~4.36.0 files / $186$ public theorems and $7$ negative controls, \texttt{ruff}, \texttt{ty}, \texttt{pytest}, zero-drift \texttt{P61} baseline re-verification, $45$ Delsarte degree-$\le 8$ certificates, Pillar III negative controls, offline deterministic Tectonic compilation (\texttt{SOURCE\_DATE\_EPOCH=1797292800}), and LF-only \texttt{SHA256SUMS.txt} integrity.
+Submission packets for MinMax Arena \texttt{P61} (\texttt{artifacts/submissions/minmax\_p61\_packet.json}) and \texttt{gnikylime/GameofSloanes} (\texttt{artifacts/submissions/game\_of\_sloanes\_pr\_pack/SubmittedPackings/}, scoped strictly to the $7$ KKT-locked records beating both merged \texttt{main} and all $21$ pending PRs~\texttt{\#11}--\texttt{\#31}, with all $43$ merged-\texttt{main} records archived in \texttt{artifacts/frontier/gos\_records/}) are staged strictly as local dry-runs awaiting explicit human review.
+
+\begin{jdcallout}[GRBlue]{Attribution, AI Assistance Disclosure, and Affiliation Disclaimer}
+\textbf{Authorship \& Verification:} This work was conceived, directed, audited, and machine-verified by Jordan D.\ Endres (Independent Researcher, ORCID \texttt{0009-0007-1081-324X}, \url{https://jordanendres.com}).
+\textbf{AI Assistance:} Portions of the Lean~4.36.0 proof engineering, zero-header \texttt{sm\_89} CUDA kernel implementation, Python verification harnesses, and manuscript drafting were assisted by Gemini~4 Neon~xHigh under human oversight and zero-trust mechanical verification (Lean kernel, Arb interval arithmetic, exact BigInt \texttt{verify\_p61}, and paired cluster bootstrap).
+\textbf{Affiliation Disclaimer:} This work is independent research by Jordan D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.
+\end{jdcallout}
+
+\begin{thebibliography}{9}
+\bibitem{Welch1974}
+L.~R. Welch, ``Lower bounds on the maximum cross correlation of signals,'' \emph{IEEE Transactions on Information Theory}, vol.~20, no.~3, pp.~397--399, 1974.
+
+\bibitem{DelsarteGoethalsSeidel1977}
+P.~Delsarte, J.~M. Goethals, and J.~J. Seidel, ``Spherical codes and designs,'' \emph{Geometriae Dedicata}, vol.~6, no.~3, pp.~363--388, 1977.
+
+\bibitem{ConwayHardinSloane1996}
+J.~H. Conway, R.~H. Hardin, and N.~J.~A. Sloane, ``Packing lines, planes, etc.: Packings in Grassmannian spaces,'' \emph{Experimental Mathematics}, vol.~5, no.~2, pp.~139--159, 1996.
+
+\bibitem{Levenshtein1998}
+V.~I. Levenshtein, ``Universal bounds for codes and designs,'' in \emph{Handbook of Coding Theory}, V.~S. Pless and W.~C. Huffman, Eds., Elsevier, 1998, pp.~499--648.
+
+\bibitem{Klappenecker2005}
+A.~Klappenecker, M.~R\"otteler, I.~E. Shparlinski, and A.~Winterhof, ``On approximately symmetric informationally complete positive operator-valued measures and related systems of quantum states,'' \emph{Journal of Mathematical Physics}, vol.~46, no.~8, 082104, 2005.
+
+\bibitem{ShparlinskiWinterhof2006}
+I.~E. Shparlinski and A.~Winterhof, ``Constructions of approximately mutually unbiased bases,'' in \emph{LATIN 2006: Theoretical Informatics}, LNCS~3887, Springer, 2006, pp.~793--799.
+
+\bibitem{JasperKingMixon2019}
+J.~Jasper, E.~J. King, and D.~G. Mixon, ``Game of Sloanes: Best known packings in complex projective space,'' \emph{Proceedings of SPIE}, vol.~11138 (Wavelets and Sparsity XVIII), 111381E, 2019; live database \url{https://github.com/gnikylime/GameofSloanes} (pinned commit \texttt{e43ad02a}).
+\end{thebibliography}
+
+\end{document}

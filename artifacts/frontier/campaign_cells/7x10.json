@@ -1,0 +1,97 @@
+{
+  "d": 7,
+  "n": 10,
+  "in_p61": false,
+  "in_gos": true,
+  "elapsed_sec": 152.0461138000246,
+  "lbfgs_m": 5,
+  "smem_bytes": 17952,
+  "mu_lower_bound": 0.2195122,
+  "mu_wave1_cuda": 0.22157244832779507,
+  "mu_rrr_cpu": 0.22157244832779505,
+  "mu_wave2_cuda": 0.22157244832779507,
+  "mu_kkt_locked": 0.22157244832779413,
+  "mu_sq_kkt_locked": 0.049094349857973,
+  "kkt_res": 4.25415446475834e-17,
+  "comp_slack": 4.696601787329549e-17,
+  "kkt_locked": true,
+  "active_pair_count": 45,
+  "total_pairs": 45,
+  "tightness": {
+    "eigs": [
+      1.2829764952701979,
+      1.2829764952701985,
+      1.2829764952701994,
+      1.4954510564020067,
+      1.495451056402007,
+      1.4954510564020078,
+      1.664717344983382
+    ],
+    "target_eig": 1.4285714285714286,
+    "rel_spread": 0.26721859479922894,
+    "is_tight": false,
+    "frame_potential": 14.418491487217565,
+    "welch_frame_potential": 14.285714285714286
+  },
+  "basin_hash": "1dcd6d2c41d35c85",
+  "pslq": {
+    "status": "PERTURBATION_VERIFIED_MINPOLY",
+    "accepted": true,
+    "base_residual": "1.5917525836e-203",
+    "mu_sq_60dps": "0.049094349857972951175187826388153488375151033369980508622611274",
+    "mu_60dps": "0.221572448327794020373279683662824793205972035145031748222596020",
+    "minpoly_mu_sq": {
+      "degree": 4,
+      "coeffs_asc": [
+        1,
+        -44,
+        622,
+        -3036,
+        3481
+      ],
+      "eval_residual_str": "1.289596553e-206",
+      "arb_contains_zero": true,
+      "ivt_bracketed": true
+    },
+    "perturbation_checks": [
+      {
+        "eps": 0.0001,
+        "kkt_locked": true,
+        "hp_converged": true,
+        "hp_residual": "1.7043840469e-203",
+        "matched_poly": true,
+        "coeffs_asc": [
+          1,
+          -44,
+          622,
+          -3036,
+          3481
+        ]
+      },
+      {
+        "eps": 1e-13,
+        "kkt_locked": true,
+        "hp_converged": true,
+        "hp_residual": "4.40358528959e-203",
+        "matched_poly": true,
+        "coeffs_asc": [
+          1,
+          -44,
+          622,
+          -3036,
+          3481
+        ]
+      }
+    ]
+  },
+  "p61": null,
+  "gos": {
+    "table_mu": 0.22157245,
+    "parsed_mu": 0.22157244832779505,
+    "new_mu": 0.22157244832779413,
+    "improvement": 1.6722058737705936e-09,
+    "strict_beat_8dec": false,
+    "arb_100dps": null
+  },
+  "epistemic_tier": "Tier2_PSLQ_Verified"
+}
