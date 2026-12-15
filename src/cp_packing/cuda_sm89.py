@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import ctypes
 import os
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -90,6 +91,8 @@ class CudaCpPackingEngine:
     """Persistent zero-toolkit NVRTC 13.0 + CUDA Driver API handle for cp_packing_sm89.cu."""
 
     def __init__(self, cu_path: Path | None = None) -> None:
+        if sys.platform != "win32":
+            raise RuntimeError("CudaCpPackingEngine currently supports Windows NVRTC/nvcuda.dll only.")
         self.cu_path = cu_path or _default_cu_path()
         nvrtc_dir = _locate_nvrtc_dir()
 
