@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import ctypes
 import os
-import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -91,20 +90,21 @@ class CudaCpPackingEngine:
     """Persistent zero-toolkit NVRTC 13.0 + CUDA Driver API handle for cp_packing_sm89.cu."""
 
     def __init__(self, cu_path: Path | None = None) -> None:
-        if sys.platform != "win32":
+        win_dll: Any = getattr(ctypes, "WinDLL", None)
+        if win_dll is None:
             raise RuntimeError("CudaCpPackingEngine currently supports Windows NVRTC/nvcuda.dll only.")
         self.cu_path = cu_path or _default_cu_path()
         nvrtc_dir = _locate_nvrtc_dir()
 
-        kernel32: Any = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32: Any = win_dll("kernel32", use_last_error=True)
         kernel32.SetDllDirectoryA.argtypes = [ctypes.c_char_p]
         kernel32.SetDllDirectoryA.restype = ctypes.c_int
         kernel32.SetDllDirectoryA(str(nvrtc_dir).encode("ascii"))
         os.environ["PATH"] = str(nvrtc_dir) + os.pathsep + os.environ.get("PATH", "")
 
-        self._h_builtins = ctypes.WinDLL(str(nvrtc_dir / "nvrtc-builtins64_130.dll"))
-        self._nvrtc = ctypes.WinDLL(str(nvrtc_dir / "nvrtc64_130_0.dll"))
-        self._cuda = ctypes.WinDLL("nvcuda.dll")
+        self._h_builtins: Any = win_dll(str(nvrtc_dir / "nvrtc-builtins64_130.dll"))
+        self._nvrtc: Any = win_dll(str(nvrtc_dir / "nvrtc64_130_0.dll"))
+        self._cuda: Any = win_dll("nvcuda.dll")
         self._bind_signatures()
 
         self._check_cu(self._cuda.cuInit(0), "cuInit")
