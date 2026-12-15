@@ -59,7 +59,7 @@ def _scan_forbidden(lean_files: list[Path]) -> list[str]:
     return violations
 
 
-def run_lean_audit(repo_root: Path) -> dict:
+def run_lean_audit(repo_root: Path, *, write_report: bool = True) -> dict:
     lean_dir = repo_root / "lean"
     env = os.environ.copy()
     env["CUDA_VISIBLE_DEVICES"] = "-1"
@@ -211,15 +211,21 @@ def run_lean_audit(repo_root: Path) -> dict:
         "negative_controls": neg_results,
         "passed": True,
     }
-    out_dir = repo_root / "artifacts" / "lean"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "lean_audit.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
+    if write_report:
+        out_dir = repo_root / "artifacts" / "lean"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "lean_audit.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
     return out
 
 
 if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Audit Init-only Lean 4.36.0 suite and negative controls")
+    parser.add_argument("--no-write", action="store_true", help="Do not overwrite artifacts/lean/lean_audit.json")
+    args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
-    report = run_lean_audit(root)
+    report = run_lean_audit(root, write_report=not args.no_write)
     print(
         f"LEAN AUDIT PASSED: {report['production_files_verified']} files, "
         f"{report['public_theorems_audited']} public theorems, "

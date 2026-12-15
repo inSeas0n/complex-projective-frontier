@@ -159,8 +159,8 @@ def main() -> None:
 
     py = sys.executable
 
-    # 1. Lean 4.36.0 constructive audit + >= 6 negative controls
-    _run([py, "scripts/audit_lean_suite.py"], cwd=repo_root, env=env, label="Lean 4.36.0 audit + negative controls")
+    # 1. Lean 4.36.0 constructive audit + >= 6 negative controls (read-only: never mutates tracked lean_audit.json)
+    _run([py, "scripts/audit_lean_suite.py", "--no-write"], cwd=repo_root, env=env, label="Lean 4.36.0 audit + negative controls")
 
     # 2. Python static checks + pytest
     _run(["ruff", "check", "src", "scripts", "tests", "verify_all.py"], cwd=repo_root, env=env, label="ruff check")
