@@ -3,6 +3,14 @@ message: "If you use this software, formal proofs, or complex projective packing
 title: "Complex Projective Packing Frontier: Constructive Lean 4 Bounds, Cyclotomic Gauss-Sum AMUBs, Degree-8 Delsarte-Jacobi Certificates, and Physical MIMO/QST/Sparse Recovery"
 version: 1.0.0
 date-released: "2026-12-15"
+doi: "10.5281/zenodo.25240563"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25240563"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25240562"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 type: software
 authors:
   - family-names: Endres

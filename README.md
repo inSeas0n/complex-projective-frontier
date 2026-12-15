@@ -1,10 +1,14 @@
 # Complex Projective Packing Frontier ($\mathbb{CP}^{d-1}$)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25240563.svg)](https://doi.org/10.5281/zenodo.25240563)
+[![CI](https://github.com/inSeas0n/complex-projective-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/inSeas0n/complex-projective-frontier/actions/workflows/ci.yml)
+
 **Constructive `Init`-Only Lean 4.36.0 Bounds, Exact Algebraic Certificates (`(6,48)`, `(3,15)`, `(4,9)`, `(4,12)`), Degree-8 Rational Delsarte–Jacobi Lower Bounds, Dual-Baseline `GameofSloanes` Record Audit (43 Beats vs. Merged `main`, 7 Strictly Beating All 21 Pending Open PRs), and Physical MIMO / QST / Sparse Recovery Benchmarks**
 
 - **Author:** Jordan D. Endres (Independent Researcher · ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X) · [`jordanendres.com`](https://jordanendres.com))
+- **Archival DOIs:** Version `v1.0.0` [`10.5281/zenodo.25240563`](https://doi.org/10.5281/zenodo.25240563) · Concept (all versions) [`10.5281/zenodo.25240562`](https://doi.org/10.5281/zenodo.25240562) · Monograph PDF on [v1.0.0 Release](https://github.com/inSeas0n/complex-projective-frontier/releases/tag/v1.0.0)
 - **Licenses:** Hybrid — `MIT` for code ([LICENSE](LICENSE)), `CC0-1.0` for coordinates, datasets, and witnesses ([LICENSE-DATA-CC0](LICENSE-DATA-CC0)), `CC-BY-4.0` for the technical monograph ([LICENSE-DOCS-CC-BY-4.0](LICENSE-DOCS-CC-BY-4.0))
-- **Status:** Dry-run submission packets staged locally (`external_submission_executed: false`, `external_pr_uploaded: false`); zero unauthorized external uploads.
+- **Status:** Release `v1.0.0` archived on Zenodo; dry-run submission packets staged locally (`external_submission_executed: false`, `external_pr_uploaded: false`).
 
 ---
 

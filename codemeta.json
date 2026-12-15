@@ -19,10 +19,11 @@
   "codeRepository": "https://github.com/inSeas0n/complex-projective-frontier",
   "url": "https://jordanendres.com",
   "license": [
-    "https://spdx.org/licenses/MIT.html",
-    "https://spdx.org/licenses/CC0-1.0.html",
-    "https://spdx.org/licenses/CC-BY-4.0.html"
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
   ],
+  "identifier": "https://doi.org/10.5281/zenodo.25240563",
   "programmingLanguage": [
     "Python",
     "Lean 4",
