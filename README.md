@@ -25,10 +25,10 @@ Formally audited study of optimal line packings in complex projective space $`\m
 
 | Domain / Deliverable | Epistemic Tier | Verified Scope & Headline Result | Primary Artifact |
 | :--- | :--- | :--- | :--- |
-| **Unconditional Lean 4.36.0** | `LEAN_KERNEL` (Tier 1a) | **186** public theorems across 20 `Init`-only files + **7/7** failing neg controls | [`lean/ComplexProjective.lean`](lean/ComplexProjective.lean) |
-| **Flagship Algebraic Certs** | `EXACT_ALGEBRAIC` (Tier 1a) | Exact `(6, 48)` $`\mathbb{Z}[\zeta_{42}]`$ AMUB ($`\sqrt{7}/6`$), `[]`-axiom `(3, 15)` & `(4, 9)`, cubic `(4, 12)` | [`lean/certs/Cert_Exact_6x48_Zeta42.lean`](lean/certs/Cert_Exact_6x48_Zeta42.lean) |
-| **Deg-8 Delsarte–Jacobi LBs** | `EXACT_ALGEBRAIC` (Tier 1b) | **45** post-Orthoplex lower bounds sharpened by up to **`+0.071116`** on `(3, 39)` | [`lean/ComplexProjectiveCerts.lean`](lean/ComplexProjectiveCerts.lean) |
-| **Dual-Baseline GoS Audit** | `KKT_LOCKED` (Tier 2) | **43** KKT beats vs. merged `main` (`7/7` OpenAI); **7** beat all 21 open PRs (`+17` ties) | [`artifacts/submissions/game_of_sloanes_pr_pack/PR_SUMMARY.md`](artifacts/submissions/game_of_sloanes_pr_pack/PR_SUMMARY.md) |
+| **Unconditional Lean 4.36.0** | `LEAN_KERNEL` (Tier 1a) | **186** public theorems across 20 `Init`-only files + **7/7** failing neg controls | [`ComplexProjective.lean`](lean/ComplexProjective.lean) |
+| **Flagship Algebraic Certs** | `EXACT_ALGEBRAIC` (Tier 1a) | Exact `(6, 48)` $`\mathbb{Z}[\zeta_{42}]`$ AMUB ($`\sqrt{7}/6`$), `[]`-axiom `(3, 15)` & `(4, 9)`, cubic `(4, 12)` | [`Cert_Exact_6x48_Zeta42.lean`](lean/certs/Cert_Exact_6x48_Zeta42.lean) |
+| **Deg-8 Delsarte–Jacobi LBs** | `EXACT_ALGEBRAIC` (Tier 1b) | **45** post-Orthoplex lower bounds sharpened by up to **`+0.071116`** on `(3, 39)` | [`ComplexProjectiveCerts.lean`](lean/ComplexProjectiveCerts.lean) |
+| **Dual-Baseline GoS Audit** | `KKT_LOCKED` (Tier 2) | **43** KKT beats vs. merged `main` (`7/7` OpenAI); **7** beat all 21 open PRs (`+17` ties) | [`PR_SUMMARY.md`](artifacts/submissions/game_of_sloanes_pr_pack/PR_SUMMARY.md) |
 | **200-Digit PSLQ MinPolys** | `KKT_LOCKED` (Tier 2) | **4** new minimal polynomials (`(3, 15)`, `(4, 9)`, `(4, 12)`, `(7, 10)`) + **3** confirmed | [`docs/FRONTIER.md`](docs/FRONTIER.md) |
 | **MIMO / QST / Sparse Bench** | `EMPIRICAL_BENCH` (Tier 3) | Strictly `0 B` GPU (`n_boot=5,000`): `2.6×` QST phase reversal; `3/3` neg controls `p=0.0002` | [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) |
 
