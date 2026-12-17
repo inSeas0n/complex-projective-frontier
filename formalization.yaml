@@ -1,0 +1,333 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Complex Projective Packing Frontier: Constructive Lean 4 Bounds, Cyclotomic Gauss-Sum AMUBs, Degree-8 Delsarte-Jacobi Certificates, and Physical MIMO/QST/Sparse Recovery"
+  description: >-
+    Pure Init-only Lean 4 (v4.36.0, 0 Mathlib) formalization proving universal harmonic-tensor
+    lower bounds in complex projective space CP^{d-1} (Complex Welch, Complex Orthoplex via
+    constructive integer Gaussian elimination, Complex Levenshtein-2, weighted Naimark duality,
+    and exact non-tight KKT witnesses for (3,5) and (4,6)), the Tier 1b Degree-3..8
+    Delsarte-Jacobi piecewise-Bernstein verifier plus 5 flagship Degree-8 certificates, 7 exact
+    classical designs (Hoggar (8,64), MUB (4,20) & (3,12), Hesse (3,9), ETF (3,6) & (4,7),
+    Zauner (4,16)), 4 exact algebraic discovery certificates (Z[zeta_42] Gauss-sum (6,48) AMUB,
+    exact tight (3,15), closed-form (4,9) Heron feasibility, and cubic (4,12) resultant), 7 exact
+    10^8-grid BigInt GameofSloanes record certificates, and 7 exact 10^-20 PSLQ minimal-polynomial
+    IVT root-isolation certificates. Restated and axiom-pinned in lean/Challenge.lean (70 headline
+    theorems across all 20 core modules, strictly <= {propext, Quot.sound}, 0 Classical.choice,
+    0 sorryAx, 0 native_decide), independently replayed end-to-end across 5 kernels (Lean 4.36.0,
+    leanchecker-paranoid, nanoda_bin, con-leche, con-ron) and paired with 7 failing negative
+    controls (lean/neg/).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.CO"
+    - "quant-ph"
+    - "cs.IT"
+    - "cs.LO"
+  msc2020:
+    - "52C17"
+    - "42C15"
+    - "81P15"
+    - "94A12"
+    - "68V15"
+
+sources:
+  - title: "Complex Projective Packing Frontier: Constructive Lean 4 Bounds, Cyclotomic Gauss-Sum AMUBs, Degree-8 Delsarte-Jacobi Certificates, and Physical MIMO/QST/Sparse Recovery"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25240563"
+    type: "article"
+    location: "Sections 2-6 (Universal Harmonic-Tensor Bounds, Exact Algebraic Certificates, Degree-8 Delsarte-Jacobi Lower Bounds, BigInt GoS Record Certificates, and PSLQ Root Isolation)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Concept DOI: https://doi.org/10.5281/zenodo.25240562; author ORCID: https://orcid.org/0009-0007-1081-324X; manuscript source at paper/complex_projective_frontier.tex."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent complex projective line-packing development using Pure-Init
+      Lean 4.36.0 with zero Mathlib and zero Classical.choice.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.36.0 Lake build, #guard_msgs constructive axiom pinning, 7/7 negative controls, and agy-verify 5-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.36.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon xHigh;
+    all Lean 4.36.0 theorems, negative controls, and independent external kernel replays
+    (leanchecker-paranoid, nanoda_bin, con-leche, con-ron) were independently machine-checked.
+    Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or
+    officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature
+    Portfolio.
+
+status:
+  scope: >-
+    Covers 22 positive Pure-Init Lean 4.36.0 files (20 core proof/certificate files plus umbrella
+    lean/ComplexProjectiveUmbrella.lean and lean/Challenge.lean; 186 audited public theorems,
+    254 lexical positive theorems, 0 sorry, 0 Mathlib) and 7 failing negative controls (lean/neg/).
+    The minimal-import lean/Challenge.lean audits 70 headline theorems spanning all 20 core modules
+    (Tier 1a universal bounds, Tier 1b Delsarte-Jacobi master theorem and 5 Degree-8 certs, 7
+    classical designs, 4 exact algebraic discoveries, 7 BigInt GoS record certs, and 7 PSLQ 10^-20
+    IVT root-isolation certs), all strictly constructive (<= {propext, Quot.sound}, 0 Classical.choice).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && agy-verify publish-audit --repo complex-projective-frontier --paranoid --palomar-ready --check-ux --pretty"
+  main_results:
+    - declaration: "ComplexProjective.complex_welch_bound"
+      file: "lean/ComplexProjective.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ComplexProjective.complex_orthoplex_bound"
+      file: "lean/ComplexProjective.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ComplexProjective.complex_levenshtein2_bound"
+      file: "lean/ComplexProjective.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ComplexProjective.weighted_naimark_coherence_ratio"
+      file: "lean/ComplexProjective.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ComplexProjective.witness_4_6_exact_kkt_and_nontight"
+      file: "lean/ComplexProjective.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ComplexProjective.witness_3_5_exact_kkt_and_nontight"
+      file: "lean/ComplexProjective.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ComplexProjective.delsarte_jacobi_tier1b_bound"
+      file: "lean/ComplexProjective.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ComplexProjectiveCerts.hoggar64_sic_povm"
+      file: "lean/ComplexProjectiveCerts.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ComplexProjectiveCerts.mub_4_20_orthoplex_sharp"
+      file: "lean/ComplexProjectiveCerts.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "ComplexProjectiveCerts.zauner_4_16_sic_povm"
+      file: "lean/ComplexProjectiveCerts.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ComplexProjectiveCerts.delsarte_tier1b_3_14"
+      file: "lean/ComplexProjectiveCerts.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ComplexProjectiveCerts.delsarte_tier1b_3_21"
+      file: "lean/ComplexProjectiveCerts.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ComplexProjectiveCerts.delsarte_tier1b_3_39"
+      file: "lean/ComplexProjectiveCerts.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ComplexProjectiveCerts.delsarte_tier1b_4_41"
+      file: "lean/ComplexProjectiveCerts.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "ComplexProjectiveCerts.delsarte_tier1b_4_49"
+      file: "lean/ComplexProjectiveCerts.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Cert_Exact_6x48_Zeta42.gauss_sum_6x48_exact_coherence"
+      file: "lean/certs/Cert_Exact_6x48_Zeta42.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Cert_Exact_6x48_Zeta42.gauss_sum_6x48_is_tight_frame"
+      file: "lean/certs/Cert_Exact_6x48_Zeta42.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Cert_Exact_6x48_Zeta42.gauss_sum_6x48_beats_all_six_live_gos_records"
+      file: "lean/certs/Cert_Exact_6x48_Zeta42.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert_Exact_3x15_Tight.exact_3x15_coherence_bound"
+      file: "lean/certs/Cert_Exact_3x15_Tight.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert_Exact_3x15_Tight.exact_3x15_is_tight_frame"
+      file: "lean/certs/Cert_Exact_3x15_Tight.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert_Exact_4x9_Algebraic.exact_4x9_heron_triangle_feasibility"
+      file: "lean/certs/Cert_Exact_4x9_Algebraic.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert_Exact_4x12_Cubic.exact_4x12_cubic_frame_potential_identity"
+      file: "lean/certs/Cert_Exact_4x12_Cubic.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Cert_Exact_4x12_Cubic.witness_coherence_cert"
+      file: "lean/certs/Cert_Exact_4x12_Cubic.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert_GoS_7x21.witness_coherence_cert"
+      file: "lean/certs/Cert_GoS_7x21.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert_GoS_7x21.witness_strictly_beats_gos_table"
+      file: "lean/certs/Cert_GoS_7x21.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "Cert_MinPoly_7x10.minpoly_root_isolated_1e20"
+      file: "lean/certs/Cert_MinPoly_7x10.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All Tier 1a universal harmonic-tensor bounds (Welch, Orthoplex, Levenshtein-2, weighted
+    Naimark, non-tight KKT witnesses), classical designs (Hoggar, MUBs, Hesse, ETFs, Zauner),
+    four exact algebraic discoveries ((6,48) in Z[zeta_42], (3,15) in R17, (4,9) in Z[sqrt 29],
+    and (4,12) cubic resultant + witness), 7 BigInt GoS record certificates, and 7 PSLQ 10^-20
+    IVT root-isolation certificates are 100% unconditional Pure-Init Lean 4.36.0 proofs over exact
+    integer/algebraic rings (0 Mathlib, 0 Classical.choice, 0 floating point). Tier 1b Degree-8
+    Delsarte-Jacobi lower-bound certificates (delsarte_jacobi_tier1b_bound and delsarte_tier1b_*)
+    kernel-verify exact piecewise-Bernstein non-positivity and the strict Delsarte gap conditional
+    on an explicit positive-definiteness hypothesis PD_Jacobi_Poly (corresponding to the classical
+    Koornwinder / Hoggar Jacobi-polynomial addition theorem on CP^{d-1}, rather than smuggling an
+    unchecked axiom). The remaining 36 KKT-locked floating-point/Clarabel GoS beats (n > 24),
+    40 additional rational Degree-8 LP bounds verified in Python/Fraction, and CPU-only MIMO/QST/
+    OMP physical benchmarks are independently audited by verify_all.py and SHA-256 pinned, not
+    claimed as Lean theorems.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Pure-Init Lean 4.36.0 Lake build (50 jobs, 0 sorry, 0 warnings),
+    strict Challenge.lean #guard_msgs constructive axiom pinning (70/70 headline theorems <=
+    {propext, Quot.sound}), isolated scratch axiom-pollution rejection tests (T2-HN1: sorry and
+    Classical.choice both rejected with rc != 0), 7/7 failing negative controls (lean/neg/),
+    repo CPU verification suite (verify_all.py --skip-pdf, 0 B GPU), and agy-verify
+    publish-audit --paranoid --palomar-ready --check-ux passing all 5 kernels
+    (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).
+
+alignment:
+  namespace: "ComplexProjective"
+  statements:
+    - source: "Tier 1a Universal Harmonic-Tensor Lower Bounds (Welch, Orthoplex, Levenshtein-2, Weighted Naimark, Non-Tight (3,5)/(4,6) KKT)"
+      lean: "ComplexProjective.{complex_welch_bound,exists_nontrivial_lin_dep,complex_orthoplex_bound,complex_levenshtein2_bound,weighted_naimark_coherence_ratio,witness_4_6_exact_kkt_and_nontight,witness_3_5_exact_kkt_and_nontight}"
+      file: "lean/ComplexProjective.lean"
+      status: "Proved"
+    - source: "Tier 1b Degree-3..8 Delsarte-Jacobi Piecewise-Bernstein LP Verifier Master Theorem"
+      lean: "ComplexProjective.{evalBivar_nonpos_of_piecewise,delsarte_jacobi_tier1b_bound}"
+      file: "lean/ComplexProjective.lean"
+      status: "Proved"
+    - source: "Tier 1a Classical Designs (Hoggar (8,64), MUB (4,20)/(3,12), Hesse (3,9), ETF (3,6)/(4,7), Zauner (4,16))"
+      lean: "ComplexProjectiveCerts.{hoggar64_sic_povm,mub_4_20_orthoplex_sharp,hesse_3_9_sic_povm,mub_3_12_orthoplex_sharp,etf_3_6_welch_sharp,etf_4_7_welch_sharp,zauner_4_16_sic_povm}"
+      file: "lean/ComplexProjectiveCerts.lean"
+      status: "Proved"
+    - source: "Tier 1b Flagship Degree-8 Delsarte-Jacobi Lower-Bound Certificates ((3,14), (3,21), (3,39), (4,41), (4,49))"
+      lean: "ComplexProjectiveCerts.{delsarte_tier1b_3_14,delsarte_tier1b_3_21,delsarte_tier1b_3_39,delsarte_tier1b_4_41,delsarte_tier1b_4_49}"
+      file: "lean/ComplexProjectiveCerts.lean"
+      status: "Proved"
+    - source: "Exact Cyclotomic Z[zeta_42] Gauss-Sum (6,48) AMUB (mu = sqrt(7)/6, beating 6 live GoS records)"
+      lean: "Cert_Exact_6x48_Zeta42.{Z42.cyclotomic_relations_hold,gaussSum_exact_spectrum,vec48_exact_norms,gauss_sum_6x48_exact_coherence,gauss_sum_6x48_is_tight_frame,gauss_sum_6x48_beats_all_six_live_gos_records}"
+      file: "lean/certs/Cert_Exact_6x48_Zeta42.lean"
+      status: "Proved"
+    - source: "Exact Tight (3,15) Four-Value Spectrum Packing in Z[sqrt 17, sqrt 2, sqrt(7 - sqrt 17), i]"
+      lean: "Cert_Exact_3x15_Tight.{ring_relations_hold,vec15_exact_norms,exact_3x15_coherence_bound,exact_3x15_four_value_spectrum,exact_3x15_is_tight_frame,exact_3x15_minpoly_identity}"
+      file: "lean/certs/Cert_Exact_3x15_Tight.lean"
+      status: "Proved"
+    - source: "Closed-Form (4,9) Algebraic Identities and Exact Heron Triangle Feasibility in Z[sqrt 29]"
+      lean: "Cert_Exact_4x9_Algebraic.{exact_4x9_minpoly,exact_4x9_orbit6_identities,exact_4x9_cross_orbit_square_and_sum,exact_4x9_heron_triangle_feasibility}"
+      file: "lean/certs/Cert_Exact_4x9_Algebraic.lean"
+      status: "Proved"
+    - source: "Exact Equiangular (4,12) Cubic Resultant, 10^-20 Dual Root Isolation & BigInt Witness"
+      lean: "Cert_Exact_4x12_Cubic.{exact_4x12_cubic_frame_potential_identity,exact_4x12_dual_root_isolation_1e20,witness_all_nonzero,witness_coherence_cert,witness_agrees_with_cubic_root_1e7}"
+      file: "lean/certs/Cert_Exact_4x12_Cubic.lean"
+      status: "Proved"
+    - source: "Exact 10^8-Grid BigInt GameofSloanes Record Certificates (7 cells, including flagship dual-baseline PR winner (7,21))"
+      lean: "Cert_GoS_7x21.{witness_all_nonzero,witness_coherence_cert,witness_strictly_beats_gos_table}"
+      file: "lean/certs/Cert_GoS_7x21.lean"
+      status: "Proved"
+    - source: "Exact 10^-20 PSLQ Minimal-Polynomial IVT Root-Isolation Certificates (7 cells, including newly isolated quartic (7,10))"
+      lean: "Cert_MinPoly_7x10.minpoly_root_isolated_1e20"
+      file: "lean/certs/Cert_MinPoly_7x10.lean"
+      status: "Proved"

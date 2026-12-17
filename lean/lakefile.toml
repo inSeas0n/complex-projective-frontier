@@ -1,6 +1,6 @@
 name = "complex_projective"
 version = "1.0.0"
-defaultTargets = ["ComplexProjective", "ComplexProjectiveCerts", "certs"]
+defaultTargets = ["ComplexProjective", "ComplexProjectiveCerts", "certs", "ComplexProjectiveUmbrella", "Challenge"]
 
 [[lean_lib]]
 name = "ComplexProjective"
@@ -11,3 +11,9 @@ name = "ComplexProjectiveCerts"
 [[lean_lib]]
 name = "certs"
 globs = ["certs.+"]
+
+[[lean_lib]]
+name = "ComplexProjectiveUmbrella"
+
+[[lean_lib]]
+name = "Challenge"
