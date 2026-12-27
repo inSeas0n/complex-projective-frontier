@@ -685,7 +685,7 @@ private theorem neg_neg (x : RingRS) : neg (neg x) = x := by
 private theorem neg_add (x y : RingRS) : neg (add x y) = add (neg x) (neg y) := by
   apply ext <;> dsimp [neg, add] <;> omega
 
-private theorem neg_sub (x y : RingRS) : neg (sub x y) = sub y x := by
+theorem neg_sub (x y : RingRS) : neg (sub x y) = sub y x := by
   apply ext <;> dsimp [neg, sub] <;> omega
 
 private theorem sub_neg_right (x y : RingRS) : sub x (neg y) = add x y := by
@@ -697,7 +697,7 @@ private theorem sub_neg_left (x y : RingRS) : sub (neg x) y = neg (add x y) := b
 private theorem add_neg_right (x y : RingRS) : add x (neg y) = sub x y := by
   apply ext <;> dsimp [add, neg, sub] <;> omega
 
-private theorem add_neg_left (x y : RingRS) : add (neg x) y = sub y x := by
+theorem add_neg_left (x y : RingRS) : add (neg x) y = sub y x := by
   apply ext <;> dsimp [add, neg, sub] <;> omega
 
 private theorem mul_neg_left (x y : RingRS) : mul (neg x) y = neg (mul x y) := by

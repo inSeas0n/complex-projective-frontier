@@ -239,10 +239,10 @@ def conj (a : GInt) : GInt := ⟨a.re, -a.im⟩
 def scale (c : Int) (a : GInt) : GInt := ⟨c * a.re, c * a.im⟩
 def norm2 (a : GInt) : Int := a.re * a.re + a.im * a.im
 
-instance : Add GInt := ⟨add⟩
-instance : Sub GInt := ⟨sub⟩
-instance : Neg GInt := ⟨neg⟩
-instance : Mul GInt := ⟨mul⟩
+instance instAddGInt : Add GInt := ⟨add⟩
+instance instSubGInt : Sub GInt := ⟨sub⟩
+instance instNegGInt : Neg GInt := ⟨neg⟩
+instance instMulGInt : Mul GInt := ⟨mul⟩
 
 @[simp] theorem zero_re : zero.re = 0 := rfl
 @[simp] theorem zero_im : zero.im = 0 := rfl
