@@ -79,13 +79,17 @@ automation:
 
 status:
   scope: >-
-    Covers 22 positive Pure-Init Lean 4.36.0 files (20 core proof/certificate files plus umbrella
-    lean/ComplexProjectiveUmbrella.lean and lean/Challenge.lean; 186 audited public theorems,
-    254 lexical positive theorems, 0 sorry, 0 Mathlib) and 7 failing negative controls (lean/neg/).
+    Covers 25 positive Pure-Init Lean 4.36.0 files (20 core proof/certificate files plus
+    lean/certs/NonVacuity.lean, umbrella lean/ComplexProjectiveUmbrella.lean, lean/Challenge.lean,
+    lean/VerifyAxioms.lean, and lean/EmitGoldenVectors.lean; 202 audited public theorems,
+    270 lexical positive theorems, 0 sorry, 0 Mathlib) and 7 failing negative controls (lean/neg/).
     The minimal-import lean/Challenge.lean audits 70 headline theorems spanning all 20 core modules
     (Tier 1a universal bounds, Tier 1b Delsarte-Jacobi master theorem and 5 Degree-8 certs, 7
     classical designs, 4 exact algebraic discoveries, 7 BigInt GoS record certs, and 7 PSLQ 10^-20
-    IVT root-isolation certs), all strictly constructive (<= {propext, Quot.sound}, 0 Classical.choice).
+    IVT root-isolation certs), complemented by 33 #guard_msgs pins in lean/VerifyAxioms.lean and
+    25 Lean-emitted Diffo golden vectors verified against exact Python rational/integer arithmetic
+    in tests/test_diffo_golden_parity.py, all strictly constructive (<= {propext, Quot.sound},
+    0 Classical.choice).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -280,13 +284,16 @@ fidelity:
 review:
   status: "author-verified"
   notes: >-
-    Verified end-to-end via Pure-Init Lean 4.36.0 Lake build (50 jobs, 0 sorry, 0 warnings),
+    Verified end-to-end via Pure-Init Lean 4.36.0 Lake build (52 jobs, 0 sorry, 0 warnings),
     strict Challenge.lean #guard_msgs constructive axiom pinning (70/70 headline theorems <=
-    {propext, Quot.sound}), isolated scratch axiom-pollution rejection tests (T2-HN1: sorry and
-    Classical.choice both rejected with rc != 0), 7/7 failing negative controls (lean/neg/),
-    repo CPU verification suite (verify_all.py --skip-pdf, 0 B GPU), and agy-verify
-    publish-audit --paranoid --palomar-ready --check-ux passing all 5 kernels
-    (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).
+    {propext, Quot.sound}), VerifyAxioms.lean closure pinning (33 declarations <= {propext,
+    Quot.sound}), C3/A Diffo golden-vector parity (25 Lean-emitted accept/reject vectors + 4
+    planted hard-negative mutants in tests/test_diffo_golden_parity.py), isolated scratch
+    axiom-pollution rejection tests (T2-HN1: sorry and Classical.choice both rejected with
+    rc != 0), 7/7 failing negative controls (lean/neg/), repo CPU verification suite
+    (verify_all.py --skip-pdf, 0 B GPU), and agy-verify publish-audit --paranoid --palomar-ready
+    --check-ux passing all 5 kernels (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin,
+    con-leche, con-ron).
 
 alignment:
   namespace: "ComplexProjective"

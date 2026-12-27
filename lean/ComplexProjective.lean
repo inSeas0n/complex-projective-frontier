@@ -267,6 +267,18 @@ theorem ext {a b : GInt} (hr : a.re = b.re) (hi : a.im = b.im) : a = b := by
 theorem mul_comm (a b : GInt) : a * b = b * a := by
   apply ext <;> simp [Int.mul_comm, Int.add_comm]
 
+theorem add_comm_def (a b : GInt) : add a b = add b a := by
+  cases a; cases b; simp only [add, Int.add_comm]
+
+theorem sub_eq_add_neg_def (a b : GInt) : sub a b = add a (neg b) := by
+  cases a; cases b; simp only [sub, add, neg, Int.sub_eq_add_neg]
+
+theorem mul_one_def (a : GInt) : mul a one = a := by
+  cases a; simp only [mul, one, Int.mul_one, Int.mul_zero, Int.sub_zero, Int.zero_add]
+
+theorem conj_involutive_def (a : GInt) : conj (conj a) = a := by
+  cases a; simp only [conj, Int.neg_neg]
+
 theorem norm2_nonneg (a : GInt) : 0 ≤ a.norm2 := by
   unfold norm2
   have h1 := int_sq_nonneg a.re

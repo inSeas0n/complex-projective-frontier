@@ -45,6 +45,13 @@ def isPos (x : Z29) : Bool :=
   (decide (0 < x.a) && decide (x.b < 0) && decide (29 * x.b * x.b < x.a * x.a)) ||
   (decide (x.a < 0) && decide (0 < x.b) && decide (x.a * x.a < 29 * x.b * x.b))
 
+theorem ring_unit_laws :
+    ofInt 0 = zero ∧
+    add (ofInt 1) zero = ofInt 1 ∧
+    sub (ofInt 1) (ofInt 1) = zero ∧
+    mul (ofInt 1) zero = zero :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
 end Z29
 
 /-- Common denominator `D = 210` clears `t = (7 - s)/10`, `c0^2 = (s - 1)/14`, `c2^2 = (15 - s)/42`,

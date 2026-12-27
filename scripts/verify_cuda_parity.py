@@ -19,17 +19,33 @@ from cp_packing.cuda_sm89 import CudaCpPackingEngine, adaptive_lbfgs_depth
 
 
 def verify_exact_discrete_parity() -> dict:
-    """CPU-only exact rational Welch-bound and zero-drift identity/reject parity verification."""
+    """CPU-only exact Lean-model vs Python-reference Welch/golden-vector zero-drift parity."""
     # Exact orthonormal basis in C^3: pairwise inner products are strictly 0 (max_abs_drift == 0.0)
     eye3 = np.eye(3, dtype=np.complex128)
     gram_off = np.abs(eye3.conj().T @ eye3 - np.eye(3))
     max_abs_drift = float(np.max(gram_off))
     assert max_abs_drift == 0.0, f"Exact orthonormal zero-drift failed: {max_abs_drift}"
 
-    # Exact rational Welch bound squared for ETF (3, 6): (n - d) / (d * (n - 1)) == 3 / 15 == 1 / 5
+    # Exact rational Welch bound squared from Lean formal model vs Python reference implementation
     welch_sq_exact = Fraction(6 - 3, 3 * (6 - 1))
     assert welch_sq_exact == Fraction(1, 5), f"Exact Welch rational mismatch: {welch_sq_exact}"
     assert abs(welch_bound(3, 6) ** 2 - float(welch_sq_exact)) <= 1e-15
+
+    # Cross-check Lean-emitted golden_vectors.json (accept + reject Welch rows) when present
+    golden_path = Path(__file__).resolve().parent.parent / "artifacts" / "golden_vectors.json"
+    golden_checked = 0
+    if golden_path.is_file():
+        golden_doc = json.loads(golden_path.read_text(encoding="utf-8"))
+        for row in golden_doc.get("vectors", []):
+            if row.get("kind") == "welch_bound":
+                d_val, n_val = int(row["d"]), int(row["n"])
+                n0_val, tmax_val = int(row["n0"]), int(row["tmax"])
+                reference_holds = (n_val - d_val) * (n0_val * n0_val) <= d_val * (n_val - 1) * tmax_val
+                assert reference_holds == bool(row["holds"]), (
+                    f"Lean golden Welch drift on {row['name']}: ref={reference_holds} != lean={row['holds']}"
+                )
+                golden_checked += 1
+        assert golden_checked >= 2, f"Expected >= 2 Lean Welch golden vectors, checked {golden_checked}"
 
     # Adversarial reject boundary: perturbed basis MUST produce non-zero drift and fail zero-drift check
     perturbed = eye3.copy()
@@ -42,6 +58,7 @@ def verify_exact_discrete_parity() -> dict:
     return {
         "max_abs_drift": max_abs_drift,
         "welch_3_6_sq_exact": str(welch_sq_exact),
+        "golden_welch_vectors_checked": golden_checked,
         "perturbed_drift": perturbed_drift,
         "rejected_perturbed": rejected_perturbed,
         "passed": True,

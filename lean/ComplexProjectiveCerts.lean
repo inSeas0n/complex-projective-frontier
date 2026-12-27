@@ -480,6 +480,13 @@ def add (x y : EInt) : EInt := ⟨x.a + y.a, x.b + y.b⟩
 def mul (x y : EInt) : EInt := ⟨x.a * y.a - x.b * y.b, x.a * y.b + x.b * y.a - x.b * y.b⟩
 def conj (x : EInt) : EInt := ⟨x.a - x.b, -x.b⟩
 def norm2 (x : EInt) : Int := x.a * x.a - x.a * x.b + x.b * x.b
+
+theorem add_comm (x y : EInt) : add x y = add y x := by
+  cases x; cases y; simp only [add, Int.add_comm]
+
+theorem conj_norm2_omega :
+    conj (conj ⟨0, 1⟩) = ⟨0, 1⟩ ∧ mul ⟨0, 1⟩ (conj ⟨0, 1⟩) = ⟨norm2 ⟨0, 1⟩, 0⟩ :=
+  ⟨rfl, rfl⟩
 end EInt
 
 def eInner3 (u v : Fin 3 → EInt) : EInt :=
@@ -541,6 +548,12 @@ namespace PhiInt
 def add (x y : PhiInt) : PhiInt := ⟨x.a + y.a, x.b + y.b⟩
 def mul (x y : PhiInt) : PhiInt := ⟨x.a * y.a + x.b * y.b, x.a * y.b + x.b * y.a + x.b * y.b⟩
 def scale (c : Int) (x : PhiInt) : PhiInt := ⟨c * x.a, c * x.b⟩
+
+theorem ring_unit_laws :
+    add ⟨1, 0⟩ ⟨0, 1⟩ = ⟨1, 1⟩ ∧
+    mul ⟨0, 1⟩ ⟨0, 1⟩ = ⟨1, 1⟩ ∧
+    scale 1 ⟨1, 1⟩ = ⟨1, 1⟩ :=
+  ⟨rfl, rfl, rfl⟩
 end PhiInt
 
 def etf3_6 (idx : Fin 6) : Fin 3 → PhiInt := fun r =>
@@ -601,6 +614,11 @@ def conj (x : Zeta7) : Zeta7 :=
 
 def pow (k : Nat) : Zeta7 :=
   ofRaw7 (fun r => if r = k % 7 then 1 else 0)
+
+theorem unit_root_laws :
+    add (pow 0) (pow 0) = ⟨2, 0, 0, 0, 0, 0⟩ ∧
+    mul (pow 1) (conj (pow 1)) = pow 0 :=
+  ⟨rfl, rfl⟩
 end Zeta7
 
 def etf4_7 (idx : Fin 7) : Fin 4 → Zeta7 := fun r =>
@@ -705,6 +723,10 @@ private theorem mul_neg_left (x y : RingRS) : mul (neg x) y = neg (mul x y) := b
 
 private theorem mul_neg_right (x y : RingRS) : mul x (neg y) = neg (mul x y) := by
   apply ext <;> simp only [mul, neg, Int.mul_neg] <;> omega
+
+theorem unit_laws :
+    add zero one = one ∧ mul one one = one ∧ scale 1 one = one :=
+  ⟨rfl, rfl, rfl⟩
 end RingRS
 
 structure RingRSC where

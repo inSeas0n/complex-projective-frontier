@@ -72,6 +72,14 @@ def mul (x y : R17) : R17 :=
   let (v0, v1, v2, v3) := mulSQ x.c4 x.c5 x.c6 x.c7 y.c0 y.c1 y.c2 y.c3
   ⟨p0 + t0, p1 + t1, p2 + t2, p3 + t3, u0 + v0, u1 + v1, u2 + v2, u3 + v3⟩
 
+theorem ring_unit_laws :
+    ofInt 0 = zero ∧
+    add (ofInt 1) zero = ofInt 1 ∧
+    sub (ofInt 1) (ofInt 1) = zero ∧
+    neg (neg (ofInt 1)) = ofInt 1 ∧
+    mul (ofInt 1) zero = zero :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
+
 end R17
 
 /-- Complex algebraic ring `C17 = R17[i]`. -/
@@ -96,6 +104,15 @@ def mul (x y : C17) : C17 :=
 
 def normSq (x : C17) : R17 :=
   R17.add (R17.mul x.re x.re) (R17.mul x.im x.im)
+
+theorem ring_unit_laws :
+    ofInt 0 = zero ∧
+    add (ofInt 1) zero = ofInt 1 ∧
+    neg (neg (ofInt 1)) = ofInt 1 ∧
+    conj (conj (ofInt 1)) = ofInt 1 ∧
+    mul (ofInt 1) zero = zero ∧
+    normSq (ofInt 1) = R17.ofInt 1 :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 end C17
 

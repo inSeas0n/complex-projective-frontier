@@ -132,6 +132,8 @@ theorem conj_neg (x : Z7) : conj (neg x) = neg (conj x) := by
 
 theorem conj_zero : conj zero = zero := rfl
 
+theorem ofInt_one : ofInt 1 = one := rfl
+
 end Z7
 
 /-- Exact elements of `Z[zeta_42] = Z[zeta_7][zeta_6] / (zeta_6^2 - zeta_6 + 1)`. -/
@@ -286,6 +288,8 @@ theorem pow_normSq (a b : Nat) :
   rw [pow_mod_eq a b]
   have h : ∀ (u : Fin 7) (v : Fin 6), normSq (pow u.val v.val) = one := by decide
   exact h ⟨a % 7, Nat.mod_lt a (by decide)⟩ ⟨b % 6, Nat.mod_lt b (by decide)⟩
+
+theorem ofInt_zero : ofInt 0 = zero := rfl
 
 end Z42
 
