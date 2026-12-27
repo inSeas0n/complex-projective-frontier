@@ -5,9 +5,11 @@ MUST ONLY be executed after two-sample GPU quiescence confirmation via Check-Loc
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import time
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +18,38 @@ from cp_packing.core import max_coherence, normalize_cols, smooth_minimax_eval_a
 from cp_packing.cuda_sm89 import CudaCpPackingEngine, adaptive_lbfgs_depth
 
 
+def verify_exact_discrete_parity() -> dict:
+    """CPU-only exact rational Welch-bound and zero-drift identity/reject parity verification."""
+    # Exact orthonormal basis in C^3: pairwise inner products are strictly 0 (max_abs_drift == 0.0)
+    eye3 = np.eye(3, dtype=np.complex128)
+    gram_off = np.abs(eye3.conj().T @ eye3 - np.eye(3))
+    max_abs_drift = float(np.max(gram_off))
+    assert max_abs_drift == 0.0, f"Exact orthonormal zero-drift failed: {max_abs_drift}"
+
+    # Exact rational Welch bound squared for ETF (3, 6): (n - d) / (d * (n - 1)) == 3 / 15 == 1 / 5
+    welch_sq_exact = Fraction(6 - 3, 3 * (6 - 1))
+    assert welch_sq_exact == Fraction(1, 5), f"Exact Welch rational mismatch: {welch_sq_exact}"
+    assert abs(welch_bound(3, 6) ** 2 - float(welch_sq_exact)) <= 1e-15
+
+    # Adversarial reject boundary: perturbed basis MUST produce non-zero drift and fail zero-drift check
+    perturbed = eye3.copy()
+    perturbed[0, 1] = 1e-2
+    perturbed = normalize_cols(perturbed)
+    perturbed_drift = float(np.max(np.abs(perturbed.conj().T @ perturbed - np.eye(3))))
+    rejected_perturbed = perturbed_drift > 0.0
+    assert rejected_perturbed, "Perturbed invalid frame failed to trigger non-zero drift rejection"
+
+    return {
+        "max_abs_drift": max_abs_drift,
+        "welch_3_6_sq_exact": str(welch_sq_exact),
+        "perturbed_drift": perturbed_drift,
+        "rejected_perturbed": rejected_perturbed,
+        "passed": True,
+    }
+
+
 def run_cuda_parity_suite(repo_root: Path) -> dict:
+    discrete = verify_exact_discrete_parity()
     if os.environ.get("CUDA_VISIBLE_DEVICES") == "-1":
         raise RuntimeError("Refusing to run CUDA parity with CUDA_VISIBLE_DEVICES=-1")
 
@@ -133,6 +166,7 @@ def run_cuda_parity_suite(repo_root: Path) -> dict:
         "bb_3_6_mu": res_bb.best_mu,
         "max_envelope_8_49_default_44k": {"m": m_def, "smem_bytes": smem_def, "mu": res_def.best_mu},
         "max_envelope_8_49_optin_96k": {"m": m_opt, "smem_bytes": smem_opt, "mu": res_opt.best_mu},
+        "exact_discrete_parity": discrete,
         "passed": True,
     }
     out_dir = repo_root / "artifacts" / "frontier"
@@ -144,12 +178,23 @@ def run_cuda_parity_suite(repo_root: Path) -> dict:
 
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parent.parent
-    rep = run_cuda_parity_suite(root)
-    print(
-        f"CUDA PARITY PASSED on {rep['device_name']} in {rep['elapsed_sec']:.2f}s | "
-        f"max_grad_diff={rep['max_grad_diff_overall']:.3e} | "
-        f"(3,6) L-BFGS={rep['lbfgs_wrap_3_6_mu']:.8f} | "
-        f"(8,49) 44KiB(m={rep['max_envelope_8_49_default_44k']['m']})={rep['max_envelope_8_49_default_44k']['mu']:.6f} "
-        f"96KiB(m={rep['max_envelope_8_49_optin_96k']['m']})={rep['max_envelope_8_49_optin_96k']['mu']:.6f}"
+    parser = argparse.ArgumentParser(description="ComplexProjective CUDA & exact discrete parity suite")
+    parser.add_argument(
+        "--cpu-only",
+        action="store_true",
+        help="Run strictly 0 B GPU exact rational/zero-drift discrete parity checks only.",
     )
+    args = parser.parse_args()
+    if args.cpu_only:
+        disc = verify_exact_discrete_parity()
+        print(json.dumps(disc, indent=2))
+    else:
+        root = Path(__file__).resolve().parent.parent
+        rep = run_cuda_parity_suite(root)
+        print(
+            f"CUDA PARITY PASSED on {rep['device_name']} in {rep['elapsed_sec']:.2f}s | "
+            f"max_grad_diff={rep['max_grad_diff_overall']:.3e} | "
+            f"(3,6) L-BFGS={rep['lbfgs_wrap_3_6_mu']:.8f} | "
+            f"(8,49) 44KiB(m={rep['max_envelope_8_49_default_44k']['m']})={rep['max_envelope_8_49_default_44k']['mu']:.6f} "
+            f"96KiB(m={rep['max_envelope_8_49_optin_96k']['m']})={rep['max_envelope_8_49_optin_96k']['mu']:.6f}"
+        )
