@@ -18,7 +18,7 @@
 \jdWeb{https://jordanendres.com}{jordanendres.com}
 \jdDoi{https://doi.org/10.5281/zenodo.25240563}{10.5281/zenodo.25240563}
 \jdTitle{Complex Projective Packing Frontier: Constructive Lean 4 Bounds, Exact Cyclotomic and Algebraic Certificates, Degree-8 Delsarte--Jacobi Sharpening, and Physical MIMO, QST, and Sparse Recovery}
-\jdSummary{Packing $n$ complex lines in $\mathbb{CP}^{d-1}$ to minimize worst-case coherence $\mu(\Phi) = \max_{i<j}|\langle \varphi_i, \varphi_j\rangle|$ links frame theory, algebraic combinatorics, non-coherent multiple-input multiple-output (MIMO) communications, quantum state tomography (QST), and sparse recovery, yet computational records often conflate unverified floating-point optima with formal certificates. Here we unify MinMax Arena Problem~\texttt{P61} (25 cells) and 100\% exhaustive coverage of all 178 open cells ($d \in \{3,\dots,7\}, n \le 49$) in \texttt{gnikylime/GameofSloanes} (\texttt{e43ad02a}) under a strict four-tier epistemic hierarchy. First, we provide a standalone pure \texttt{Init}-only Lean~4.36.0 formalization (186 public theorems across 20 modules, 0 \texttt{Classical.choice}, +7 failing negative controls) covering classical bounds and designs (Welch, Orthoplex, Levenshtein-2, Farkas KKT, classical SIC-POVMs/MUBs/ETFs), 45 degree-$\le 8$ Delsarte--Jacobi rational lower-bound sharpenings (up to $+0.0711$ on $(3,39)$), and four exact algebraic certificates---including an unconditional $\mathbb{Z}[\zeta_{42}]$ proof of the $(6,48)$ $\mathbb{F}_7$ Gauss-sum approximately mutually unbiased bases (AMUB) construction ($\mu = \sqrt{7}/6$) and empty-axiom proofs of tight $(3,15)$ and Heron $(4,9)$. Second, a zero-header FP64 \texttt{sm\_89} CUDA L-BFGS engine coupled to Clarabel second-order cone programming (SOCP) KKT locking beats 43 merged \texttt{GameofSloanes} records (7/7 OpenAI; 7 beating all 21 pending PRs) and isolates 4 new 200-digit PSLQ minimal polynomials. Third, strictly CPU-only Monte Carlo physical channel benchmarks ($n_{\text{boot}}=5{,}000$, one-sided $p=0.0002$ negative controls) quantify MIMO gains, uncover a QST phase reversal between $d=3$ and $(4,32)$, and separate greedy OMP from convex BPDN.}
+\jdSummary{Packing $n$ complex lines in $\mathbb{CP}^{d-1}$ to minimize worst-case coherence $\mu(\Phi) = \max_{i<j}|\langle \varphi_i, \varphi_j\rangle|$ links frame theory, algebraic combinatorics, non-coherent multiple-input multiple-output (MIMO) communications, quantum state tomography (QST), and sparse recovery, yet computational records often conflate unverified floating-point optima with formal certificates. Here we unify MinMax Arena Problem~\texttt{P61} (25 cells) and 100\% exhaustive coverage of all 178 open cells ($d \in \{3,\dots,7\}, n \le 49$) in \texttt{gnikylime/GameofSloanes} (\texttt{e43ad02a}) under a strict four-tier epistemic hierarchy. First, we provide a standalone pure \texttt{Init}-only Lean~4.36.0 formalization (186 public theorems across 20 modules, 0 \texttt{Classical.choice}, +7 failing negative controls) over exact Gaussian-integer, cyclotomic, and quadratic-ring configurations covering classical bounds and designs (Welch, Orthoplex, Levenshtein-2, Farkas KKT, classical SIC-POVMs/MUBs/ETFs) and four exact algebraic certificates---including an unconditional $\mathbb{Z}[\zeta_{42}]$ proof of the $(6,48)$ $\mathbb{F}_7$ Gauss-sum approximately mutually unbiased bases (AMUB) construction ($\mu = \sqrt{7}/6$) and empty-axiom proofs of tight $(3,15)$ and Heron $(4,9)$---alongside 45 degree-$\le 8$ Delsarte--Jacobi rational piecewise-Bernstein lower-bound sharpenings (up to $+0.0711$ on $(3,39)$; 5 flagship cells Lean-kernel-checked under the explicit Tier~1b positive-definiteness hypothesis \texttt{PD\_Jacobi\_Poly}). Second, a zero-header FP64 \texttt{sm\_89} CUDA L-BFGS engine coupled to Clarabel second-order cone programming (SOCP) KKT locking beats 43 merged \texttt{GameofSloanes} records (7/7 OpenAI; 7 beating all 21 pending PRs) and isolates 4 new 200-digit PSLQ minimal polynomials. Third, strictly CPU-only Monte Carlo physical channel benchmarks ($n_{\text{boot}}=5{,}000$, one-sided $p=0.0002$ negative controls) quantify MIMO gains, uncover a QST phase reversal between $d=3$ and $(4,32)$, and separate greedy OMP from convex BPDN.}
 
 \begin{document}
 \jdMakeTitle
@@ -40,7 +40,7 @@ Packing $n$ one-dimensional complex subspaces (lines) in complex projective spac
 \end{aligned}
 \end{equation}
 is a foundational problem linking frame theory, algebraic combinatorics, non-coherent wireless communications, quantum state tomography (QST), and compressed sensing~\cite{Welch1974,ConwayHardinSloane1996,JasperKingMixon2019}.
-Unlike real projective packings in $\mathrm{Gr}(1, \mathbb{R}^d)$, complex phases double the tangent dimension of the quotient manifold $\bigl(\mathbb{S}^{2d-1}/\mathbb{T}\bigr)^n / \mathrm{U}(d)$ to $2dn - d^2 - n$, admit tight frames up to Gerzon's bound $n = d^2$ (symmetric informationally complete positive operator-valued measures, SIC-POVMs) and $d+1$ mutually unbiased bases (MUBs) in prime-power dimensions, and break tight-frame optimality cleanly for generic cardinalities where $n$ misses algebraic designs.
+Unlike real projective packings in $\mathrm{Gr}(1, \mathbb{R}^d)$, complex phases raise the real dimension of the quotient configuration space $\bigl(\mathbb{S}^{2d-1}/\mathbb{T}\bigr)^n / \mathrm{U}(d)$ to $2n(d - 1) - (d^2 - 1)$ (for generic $n$-line configurations), admit tight frames up to Gerzon's bound $n = d^2$ (symmetric informationally complete positive operator-valued measures, SIC-POVMs) and $d+1$ mutually unbiased bases (MUBs) in prime-power dimensions, and break tight-frame optimality cleanly for generic cardinalities where $n$ misses algebraic designs.
 
 A persistent failure mode in computational geometry and packing research is epistemic conflation: mixing unverified floating-point upper bounds, heuristically rounded polynomial lower bounds, and formally proved theorems into undifferentiated scorecards.
 We eliminate that ambiguity by enforcing the four-tier epistemic contract in Table~\ref{tab:tiers}.
@@ -73,7 +73,7 @@ Every certificate, witness, negative control, and benchmark artifact is reproduc
 \subsection{Division-Free Unconditional Bounds and Classical Flagships (Tier 1a)}
 
 To eliminate real-analysis library bloat and floating-point trust gaps, \texttt{lean/ComplexProjective.lean} formalizes Hermitian inner products over Gaussian integer vectors $v \in \mathbb{Z}[i]^d$ (type \texttt{GVec d}) with exact integer squared norms $N(v) = \|v\|_2^2 \in \mathbb{Z}_{\ge 0}$ and squared overlaps $M(u, v) = |\langle u, v \rangle|^2 \in \mathbb{Z}_{\ge 0}$.
-The contribution of Theorem~1 is a division-free, zero-Mathlib, zero-\texttt{Classical.choice} constructive Lean~4.36.0 formalization of three classical universal lower bounds~\cite{Welch1974,ConwayHardinSloane1996,Levenshtein1998} and first-order Farkas KKT stationarity over $\mathbb{Z}[i]^d$ (distinct from the new exact algebraic certificates and degree-8 lower-bound sharpenings proved below):
+The contribution of Theorem~1 is a division-free, zero-Mathlib, zero-\texttt{Classical.choice} constructive Lean~4.36.0 formalization of three classical universal lower bounds~\cite{Welch1974,ConwayHardinSloane1996,Levenshtein1998} and first-order Farkas KKT stationarity quantified over uniform-norm Gaussian-integer configurations $Z : \mathrm{Fin}\,n \to \texttt{GVec}\,d$ ($\mathbb{Z}[i]^d$, transferring to arbitrary unit vectors in $\mathbb{C}^d$ by scaling and density; distinct from the new exact algebraic certificates and degree-8 lower-bound sharpenings proved below):
 
 \begin{theorem}[Constructive Formalization of Classical Tier~1a Bounds]
 Let $\Phi = \{v_1, \dots, v_n\} \subset \mathbb{Z}[i]^d$ have uniform nonzero squared norm $N_0 > 0$ and maximum off-diagonal squared overlap $T_{\max} = \max_{i < j} |\langle v_i, v_j \rangle|^2$.
@@ -103,7 +103,7 @@ Five flagship certificates---$(3, 14)$, $(3, 21)$, $(3, 39)$, $(4, 41)$, and $(4
 
 \begin{table*}[t]
 \centering
-\caption{Selected degree-8 rational Complex Delsarte--Jacobi lower-bound sharpenings (Tier~1b) against live \texttt{GameofSloanes} (\texttt{e43ad02a}) lower-bound tables ($45/45$ certified post-Orthoplex cells strictly improved).}
+\caption{Selected degree-8 rational Complex Delsarte--Jacobi lower-bound sharpenings (Tier~1b) against live \texttt{GameofSloanes} (\texttt{e43ad02a}) lower-bound tables ($45/45$ certified post-Orthoplex cells strictly improved; for $(4,49)$, \texttt{delsarte\_tier1b\_4\_49} certifies $\tau = 300{,}672/800{,}000 \Rightarrow \mu > 0.613058$, $+0.024274$ over the \texttt{e43ad02a} README lower bound $0.588784$).}
 \label{tab:delsarte}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -118,7 +118,7 @@ $(3, 41)$ & $0.687652$ (Hamming) & $0.687652$ & $\mathbf{0.758103}$ & $+0.070450
 $(3, 42)$ & $0.691393$ (Hamming) & $0.691393$ & $\mathbf{0.761347}$ & $+0.069954$ & $0.778532$ \\
 $(3, 45)$ & $0.701858$ (Hamming) & $0.701858$ & $\mathbf{0.769857}$ & $+0.068000$ & $0.786894$ \\
 $(3, 48)$ & $0.711325$ (Hamming) & $0.711325$ & $\mathbf{0.777277}$ & $+0.065952$ & $0.799335$ \\
-$(4, 49)$ & $0.587770$ (Lev-2)   & $0.587770$ & $\mathbf{0.612044}$ & $+0.024274$ & $0.646329$ \\
+$(4, 49)$ & $0.587770$ (Lev-2)   & $0.588784$ & $\mathbf{0.613058}$ & $+0.024274$ & $0.646329$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -282,7 +282,7 @@ $(4,49)$ & $0.64632850$ & $0.64631951$ (\texttt{\#19}) & $\mathbf{0.64631933}$ &
 
 \begin{table*}[t]
 \centering
-\caption{All 7 perturbation-verified 200-digit Arb/PSLQ minimal polynomials $P(\mu^2) = 0$ ($\varepsilon \in \{0, 10^{-4}, 10^{-13}\}$ invariance + Lean~4.36.0 $10^{-20}$ IVT root isolation; first 3 upgraded to exact Tier~1a algebraic Lean theorems).}
+\caption{All 7 perturbation-verified 200-digit Arb/PSLQ minimal polynomials $P(\mu^2) = 0$ ($\varepsilon \in \{0, 10^{-4}, 10^{-13}\}$ invariance + Lean~4.36.0 $10^{-20}$ IVT root isolation; first 3 upgraded to exact Tier~1a algebraic Lean theorems). Note that the numerical configurations for $(3,15)$ and $(4,12)$ already appear in \texttt{GameofSloanes} (credited to JJ); \textbf{New ID} denotes newly isolated exact minimal polynomials, closed forms, and formal algebraic certificates rather than new numerical packings.}
 \label{tab:pslq}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -290,10 +290,10 @@ $(4,49)$ & $0.64632850$ & $0.64631951$ (\texttt{\#19}) & $\mathbf{0.64631933}$ &
 \toprule
 \jdheadrow $(d, n)$ & Minimal Polynomial $P(t) = 0$ ($t = \mu^2$) & Exact Form / 12-Digit $\mu$ & 200-Digit Res. & Status / Tier 1a Cert \\
 \midrule
-$(3, 15)$ & $16t^2 - 9t + 1 = 0$                           & $\mu = (1 + \sqrt{17})/8$, $0.640388203202$ & $2.84 \times 10^{-198}$ & \textbf{New} $\cdot$ \texttt{Exact\_3x15} (\texttt{[]}) \\
-$(4, 9)$  & $5t^2 - 7t + 1 = 0$                            & $\mu^2 = (7 - \sqrt{29})/10$, $0.401850120426$ & $2.25 \times 10^{-204}$ & \textbf{New} $\cdot$ \texttt{Exact\_4x9} (\texttt{[]}) \\
-$(4, 12)$ & $81t^3 - 56t^2 + 13t - 1 = 0$                  & Equiangular cubic, $0.427742319978$            & $2.21 \times 10^{-206}$ & \textbf{New} $\cdot$ \texttt{Exact\_4x12} \\
-$(7, 10)$ & $3481t^4 - 3036t^3 + 622t^2 - 44t + 1 = 0$     & Equiangular quartic, $0.221572448328$          & $1.29 \times 10^{-206}$ & \textbf{New} $\cdot$ \texttt{MinPoly\_7x10} \\
+$(3, 15)$ & $16t^2 - 9t + 1 = 0$                           & $\mu = (1 + \sqrt{17})/8$, $0.640388203202$ & $2.84 \times 10^{-198}$ & \textbf{New ID} $\cdot$ \texttt{Exact\_3x15} (\texttt{[]}) \\
+$(4, 9)$  & $5t^2 - 7t + 1 = 0$                            & $\mu^2 = (7 - \sqrt{29})/10$, $0.401850120426$ & $2.25 \times 10^{-204}$ & \textbf{New ID} $\cdot$ \texttt{Exact\_4x9} (\texttt{[]}) \\
+$(4, 12)$ & $81t^3 - 56t^2 + 13t - 1 = 0$                  & Equiangular cubic, $0.427742319978$            & $2.21 \times 10^{-206}$ & \textbf{New ID} $\cdot$ \texttt{Exact\_4x12} \\
+$(7, 10)$ & $3481t^4 - 3036t^3 + 622t^2 - 44t + 1 = 0$     & Equiangular quartic, $0.221572448328$          & $1.29 \times 10^{-206}$ & \textbf{New ID} $\cdot$ \texttt{MinPoly\_7x10} \\
 $(3, 5)$  & $9t^2 - 7t + 1 = 0$                            & $\mu^2 = (7 - \sqrt{13})/18$, $0.434258545911$ & $2.24 \times 10^{-206}$ & Confirmed $\cdot$ \texttt{ComplexProj.} \\
 $(4, 6)$  & $28t - 3 = 0$                                  & $\mu^2 = 3/28$, $0.327326835354$               & $5.01 \times 10^{-196}$ & Confirmed $\cdot$ \texttt{ComplexProj.} \\
 $(3, 8)$  & $4t - 1 = 0$                                   & $\mu^2 = 1/4$, $0.500000000000$                & $0.0$                   & Confirmed $\cdot$ \texttt{MinPoly\_3x8} \\
